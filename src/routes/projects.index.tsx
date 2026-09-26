@@ -18,8 +18,8 @@ function Projects() {
   const [form, setForm] = useState<Omit<Project, "id"> | null>(null);
 
   const save = () => {
-    if (!form?.name.trim() || !form.client.trim()) return toast.error("Project name and client are required.");
-    if (form.constructionYear < 1850 || form.constructionYear > 2100) return toast.error("Enter a valid construction year.");
+    if (!form?.name.trim() || !form.client.trim()) { toast.error("Project name and client are required."); return; }
+    if (form.constructionYear < 1850 || form.constructionYear > 2100) { toast.error("Enter a valid construction year."); return; }
     actions.addProject(form);
     toast.success("Project created");
     setForm(null);

@@ -22,7 +22,7 @@ function DefectPage() {
   const related = defects.filter((x) => x.id !== d.id && x.projectId === d.projectId && (x.element === d.element || x.causes.some((c) => d.causes.includes(c))));
 
   const change = () => {
-    if (!status || !by.trim()) return toast.error("Choose a new status and enter your name.");
+    if (!status || !by.trim()) { toast.error("Choose a new status and enter your name."); return; }
     actions.updateDefectStatus(d.id, status, by, note);
     toast.success("Status updated — change logged in history");
     setStatus(""); setNote("");

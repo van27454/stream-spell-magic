@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PhotosRouteImport } from './routes/photos'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as StandardsRouteImport } from './routes/standards'
+import { Route as DefectsIndexRouteImport } from './routes/defects.index'
+import { Route as DefectsIdRouteImport } from './routes/defects.$id'
+import { Route as InspectionsIndexRouteImport } from './routes/inspections.index'
+import { Route as InspectionsNewRouteImport } from './routes/inspections.new'
+import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
+import { Route as ProjectsIdRouteImport } from './routes/projects.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PhotosRoute = PhotosRouteImport.update({
+  id: '/photos',
+  path: '/photos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StandardsRoute = StandardsRouteImport.update({
+  id: '/standards',
+  path: '/standards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DefectsIndexRoute = DefectsIndexRouteImport.update({
+  id: '/defects/',
+  path: '/defects/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DefectsIdRoute = DefectsIdRouteImport.update({
+  id: '/defects/$id',
+  path: '/defects/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InspectionsIndexRoute = InspectionsIndexRouteImport.update({
+  id: '/inspections/',
+  path: '/inspections/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InspectionsNewRoute = InspectionsNewRouteImport.update({
+  id: '/inspections/new',
+  path: '/inspections/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsIdRoute = ProjectsIdRouteImport.update({
+  id: '/projects/$id',
+  path: '/projects/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/photos': typeof PhotosRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/standards': typeof StandardsRoute
+  '/defects/$id': typeof DefectsIdRoute
+  '/inspections/new': typeof InspectionsNewRoute
+  '/projects/$id': typeof ProjectsIdRoute
+  '/defects/': typeof DefectsIndexRoute
+  '/inspections/': typeof InspectionsIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/photos': typeof PhotosRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/standards': typeof StandardsRoute
+  '/defects/$id': typeof DefectsIdRoute
+  '/inspections/new': typeof InspectionsNewRoute
+  '/projects/$id': typeof ProjectsIdRoute
+  '/defects': typeof DefectsIndexRoute
+  '/inspections': typeof InspectionsIndexRoute
+  '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/photos': typeof PhotosRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/standards': typeof StandardsRoute
+  '/defects/$id': typeof DefectsIdRoute
+  '/inspections/new': typeof InspectionsNewRoute
+  '/projects/$id': typeof ProjectsIdRoute
+  '/defects/': typeof DefectsIndexRoute
+  '/inspections/': typeof InspectionsIndexRoute
+  '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/photos'
+    | '/reports'
+    | '/settings'
+    | '/standards'
+    | '/defects/$id'
+    | '/inspections/new'
+    | '/projects/$id'
+    | '/defects/'
+    | '/inspections/'
+    | '/projects/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/photos'
+    | '/reports'
+    | '/settings'
+    | '/standards'
+    | '/defects/$id'
+    | '/inspections/new'
+    | '/projects/$id'
+    | '/defects'
+    | '/inspections'
+    | '/projects'
+  id:
+    | '__root__'
+    | '/'
+    | '/photos'
+    | '/reports'
+    | '/settings'
+    | '/standards'
+    | '/defects/$id'
+    | '/inspections/new'
+    | '/projects/$id'
+    | '/defects/'
+    | '/inspections/'
+    | '/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PhotosRoute: typeof PhotosRoute
+  ReportsRoute: typeof ReportsRoute
+  SettingsRoute: typeof SettingsRoute
+  StandardsRoute: typeof StandardsRoute
+  DefectsIdRoute: typeof DefectsIdRoute
+  InspectionsNewRoute: typeof InspectionsNewRoute
+  ProjectsIdRoute: typeof ProjectsIdRoute
+  DefectsIndexRoute: typeof DefectsIndexRoute
+  InspectionsIndexRoute: typeof InspectionsIndexRoute
+  ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/photos': {
+      id: '/photos'
+      path: '/photos'
+      fullPath: '/photos'
+      preLoaderRoute: typeof PhotosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/standards': {
+      id: '/standards'
+      path: '/standards'
+      fullPath: '/standards'
+      preLoaderRoute: typeof StandardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/defects/': {
+      id: '/defects/'
+      path: '/defects'
+      fullPath: '/defects/'
+      preLoaderRoute: typeof DefectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/defects/$id': {
+      id: '/defects/$id'
+      path: '/defects/$id'
+      fullPath: '/defects/$id'
+      preLoaderRoute: typeof DefectsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inspections/': {
+      id: '/inspections/'
+      path: '/inspections'
+      fullPath: '/inspections/'
+      preLoaderRoute: typeof InspectionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inspections/new': {
+      id: '/inspections/new'
+      path: '/inspections/new'
+      fullPath: '/inspections/new'
+      preLoaderRoute: typeof InspectionsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/': {
+      id: '/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof ProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/$id': {
+      id: '/projects/$id'
+      path: '/projects/$id'
+      fullPath: '/projects/$id'
+      preLoaderRoute: typeof ProjectsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PhotosRoute: PhotosRoute,
+  ReportsRoute: ReportsRoute,
+  SettingsRoute: SettingsRoute,
+  StandardsRoute: StandardsRoute,
+  DefectsIdRoute: DefectsIdRoute,
+  InspectionsNewRoute: InspectionsNewRoute,
+  ProjectsIdRoute: ProjectsIdRoute,
+  DefectsIndexRoute: DefectsIndexRoute,
+  InspectionsIndexRoute: InspectionsIndexRoute,
+  ProjectsIndexRoute: ProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

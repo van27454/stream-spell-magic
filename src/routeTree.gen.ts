@@ -10,6 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PhotosRouteImport } from './routes/photos'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as StandardsRouteImport } from './routes/standards'
 import { Route as DefectsIndexRouteImport } from './routes/defects.index'
 import { Route as DefectsIdRouteImport } from './routes/defects.$id'
 import { Route as InspectionsIndexRouteImport } from './routes/inspections.index'
@@ -20,6 +24,26 @@ import { Route as ProjectsIdRouteImport } from './routes/projects.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhotosRoute = PhotosRouteImport.update({
+  id: '/photos',
+  path: '/photos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StandardsRoute = StandardsRouteImport.update({
+  id: '/standards',
+  path: '/standards',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DefectsIndexRoute = DefectsIndexRouteImport.update({
@@ -55,6 +79,10 @@ const ProjectsIdRoute = ProjectsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/photos': typeof PhotosRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/standards': typeof StandardsRoute
   '/defects/$id': typeof DefectsIdRoute
   '/inspections/new': typeof InspectionsNewRoute
   '/projects/$id': typeof ProjectsIdRoute
@@ -64,6 +92,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/photos': typeof PhotosRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/standards': typeof StandardsRoute
   '/defects/$id': typeof DefectsIdRoute
   '/inspections/new': typeof InspectionsNewRoute
   '/projects/$id': typeof ProjectsIdRoute
@@ -74,6 +106,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/photos': typeof PhotosRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/standards': typeof StandardsRoute
   '/defects/$id': typeof DefectsIdRoute
   '/inspections/new': typeof InspectionsNewRoute
   '/projects/$id': typeof ProjectsIdRoute
@@ -85,6 +121,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/photos'
+    | '/reports'
+    | '/settings'
+    | '/standards'
     | '/defects/$id'
     | '/inspections/new'
     | '/projects/$id'
@@ -94,6 +134,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/photos'
+    | '/reports'
+    | '/settings'
+    | '/standards'
     | '/defects/$id'
     | '/inspections/new'
     | '/projects/$id'
@@ -103,6 +147,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/photos'
+    | '/reports'
+    | '/settings'
+    | '/standards'
     | '/defects/$id'
     | '/inspections/new'
     | '/projects/$id'
@@ -113,6 +161,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PhotosRoute: typeof PhotosRoute
+  ReportsRoute: typeof ReportsRoute
+  SettingsRoute: typeof SettingsRoute
+  StandardsRoute: typeof StandardsRoute
   DefectsIdRoute: typeof DefectsIdRoute
   InspectionsNewRoute: typeof InspectionsNewRoute
   ProjectsIdRoute: typeof ProjectsIdRoute
@@ -128,6 +180,34 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/photos': {
+      id: '/photos'
+      path: '/photos'
+      fullPath: '/photos'
+      preLoaderRoute: typeof PhotosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/standards': {
+      id: '/standards'
+      path: '/standards'
+      fullPath: '/standards'
+      preLoaderRoute: typeof StandardsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/defects/': {
@@ -177,6 +257,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PhotosRoute: PhotosRoute,
+  ReportsRoute: ReportsRoute,
+  SettingsRoute: SettingsRoute,
+  StandardsRoute: StandardsRoute,
   DefectsIdRoute: DefectsIdRoute,
   InspectionsNewRoute: InspectionsNewRoute,
   ProjectsIdRoute: ProjectsIdRoute,

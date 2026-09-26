@@ -5,7 +5,7 @@ import { AppShell, Badge, Card, Disclaimer } from "@/components/AppShell";
 import { actions, area, STATUSES, useStore, volume, type DefectStatus } from "@/lib/store";
 import { meta } from "@/lib/meta";
 
-export const Route = createFileRoute("/defects/$id")({
+export const Route = createFileRoute("/spall/defects/$id")({
   head: ({ params }) => meta(`Defect ${params.id}`, "Detailed defect record with measurements, assessment, causes and history."),
   component: DefectPage,
 });
@@ -17,7 +17,7 @@ function DefectPage() {
   const [status, setStatus] = useState<DefectStatus | "">("");
   const [by, setBy] = useState("");
   const [note, setNote] = useState("");
-  if (!d) return <AppShell title="Defect not found"><Link to="/defects" className="text-accent underline">Back to register</Link></AppShell>;
+  if (!d) return <AppShell title="Defect not found"><Link to="/spall/defects" className="text-accent underline">Back to register</Link></AppShell>;
   const project = projects.find((p) => p.id === d.projectId);
   const related = defects.filter((x) => x.id !== d.id && x.projectId === d.projectId && (x.element === d.element || x.causes.some((c) => d.causes.includes(c))));
 
@@ -33,7 +33,7 @@ function DefectPage() {
     <AppShell title={`${d.id} · ${d.type}`}>
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
         <Badge value={d.severity} /><span className="rounded bg-muted px-2 py-0.5 text-xs font-semibold">{d.status}</span>
-        <Link to="/projects/$id" params={{ id: d.projectId }} className="text-muted-foreground hover:text-accent">{project?.name}</Link>
+        <Link to="/spall/projects/$id" params={{ id: d.projectId }} className="text-muted-foreground hover:text-accent">{project?.name}</Link>
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
@@ -85,7 +85,7 @@ function DefectPage() {
           </Card>
           <Card>
             <h2 className="font-display font-bold">Related defects</h2>
-            <ul className="mt-2 space-y-1 text-sm">{related.length ? related.map((r) => <li key={r.id}><Link to="/defects/$id" params={{ id: r.id }} className="text-accent hover:underline">{r.id}</Link> {r.type}</li>) : <li className="text-muted-foreground">None</li>}</ul>
+            <ul className="mt-2 space-y-1 text-sm">{related.length ? related.map((r) => <li key={r.id}><Link to="/spall/defects/$id" params={{ id: r.id }} className="text-accent hover:underline">{r.id}</Link> {r.type}</li>) : <li className="text-muted-foreground">None</li>}</ul>
           </Card>
         </div>
       </div>

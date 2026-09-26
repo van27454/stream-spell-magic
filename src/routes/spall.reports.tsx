@@ -5,7 +5,7 @@ import { AppShell, Badge, Card } from "@/components/AppShell";
 import { area, useStore } from "@/lib/store";
 import { meta } from "@/lib/meta";
 
-export const Route = createFileRoute("/reports")({
+export const Route = createFileRoute("/spall/reports")({
   head: () => meta("Reports", "Generate professional concrete inspection reports and save them as PDF."),
   component: Reports,
 });

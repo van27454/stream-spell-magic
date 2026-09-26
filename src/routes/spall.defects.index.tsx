@@ -5,7 +5,7 @@ import { AppShell, Badge, Card } from "@/components/AppShell";
 import { SEVERITIES, STATUSES, useStore, type Defect } from "@/lib/store";
 import { downloadCsv, meta } from "@/lib/meta";
 
-export const Route = createFileRoute("/defects/")({
+export const Route = createFileRoute("/spall/defects/")({
   head: () => meta("Defect Register", "Searchable, filterable register of all recorded concrete defects."),
   component: Register,
 });
@@ -55,7 +55,7 @@ function Register() {
           <tbody className="divide-y">
             {rows.map((d) => (
               <tr key={d.id} className="hover:bg-muted/40 [&>td]:px-4 [&>td]:py-3">
-                <td className="font-mono"><Link to="/defects/$id" params={{ id: d.id }} className="font-semibold text-accent hover:underline">{d.id}</Link></td>
+                <td className="font-mono"><Link to="/spall/defects/$id" params={{ id: d.id }} className="font-semibold text-accent hover:underline">{d.id}</Link></td>
                 <td>{d.location}</td><td>{d.type}</td><td><Badge value={d.severity} /></td>
                 <td className="font-mono text-xs">{d.length}×{d.width}×{d.depth} cm</td>
                 <td className="max-w-[200px] truncate">{d.causes.join(", ")}</td><td>{d.status}</td><td><Badge value={d.priority} /></td>

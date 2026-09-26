@@ -9,264 +9,264 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as PhotosRouteImport } from './routes/photos'
-import { Route as ReportsRouteImport } from './routes/reports'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as StandardsRouteImport } from './routes/standards'
-import { Route as DefectsIndexRouteImport } from './routes/defects.index'
-import { Route as DefectsIdRouteImport } from './routes/defects.$id'
-import { Route as InspectionsIndexRouteImport } from './routes/inspections.index'
-import { Route as InspectionsNewRouteImport } from './routes/inspections.new'
-import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
-import { Route as ProjectsIdRouteImport } from './routes/projects.$id'
+import { Route as SpallIndexRouteImport } from './routes/spall.index'
+import { Route as SpallPhotosRouteImport } from './routes/spall.photos'
+import { Route as SpallReportsRouteImport } from './routes/spall.reports'
+import { Route as SpallSettingsRouteImport } from './routes/spall.settings'
+import { Route as SpallStandardsRouteImport } from './routes/spall.standards'
+import { Route as SpallDefectsIndexRouteImport } from './routes/spall.defects.index'
+import { Route as SpallDefectsIdRouteImport } from './routes/spall.defects.$id'
+import { Route as SpallInspectionsIndexRouteImport } from './routes/spall.inspections.index'
+import { Route as SpallInspectionsNewRouteImport } from './routes/spall.inspections.new'
+import { Route as SpallProjectsIndexRouteImport } from './routes/spall.projects.index'
+import { Route as SpallProjectsIdRouteImport } from './routes/spall.projects.$id'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const SpallIndexRoute = SpallIndexRouteImport.update({
+  id: '/spall/',
+  path: '/spall/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PhotosRoute = PhotosRouteImport.update({
-  id: '/photos',
-  path: '/photos',
+const SpallPhotosRoute = SpallPhotosRouteImport.update({
+  id: '/spall/photos',
+  path: '/spall/photos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ReportsRoute = ReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
+const SpallReportsRoute = SpallReportsRouteImport.update({
+  id: '/spall/reports',
+  path: '/spall/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+const SpallSettingsRoute = SpallSettingsRouteImport.update({
+  id: '/spall/settings',
+  path: '/spall/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StandardsRoute = StandardsRouteImport.update({
-  id: '/standards',
-  path: '/standards',
+const SpallStandardsRoute = SpallStandardsRouteImport.update({
+  id: '/spall/standards',
+  path: '/spall/standards',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DefectsIndexRoute = DefectsIndexRouteImport.update({
-  id: '/defects/',
-  path: '/defects/',
+const SpallDefectsIndexRoute = SpallDefectsIndexRouteImport.update({
+  id: '/spall/defects/',
+  path: '/spall/defects/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DefectsIdRoute = DefectsIdRouteImport.update({
-  id: '/defects/$id',
-  path: '/defects/$id',
+const SpallDefectsIdRoute = SpallDefectsIdRouteImport.update({
+  id: '/spall/defects/$id',
+  path: '/spall/defects/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InspectionsIndexRoute = InspectionsIndexRouteImport.update({
-  id: '/inspections/',
-  path: '/inspections/',
+const SpallInspectionsIndexRoute = SpallInspectionsIndexRouteImport.update({
+  id: '/spall/inspections/',
+  path: '/spall/inspections/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InspectionsNewRoute = InspectionsNewRouteImport.update({
-  id: '/inspections/new',
-  path: '/inspections/new',
+const SpallInspectionsNewRoute = SpallInspectionsNewRouteImport.update({
+  id: '/spall/inspections/new',
+  path: '/spall/inspections/new',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
-  id: '/projects/',
-  path: '/projects/',
+const SpallProjectsIndexRoute = SpallProjectsIndexRouteImport.update({
+  id: '/spall/projects/',
+  path: '/spall/projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsIdRoute = ProjectsIdRouteImport.update({
-  id: '/projects/$id',
-  path: '/projects/$id',
+const SpallProjectsIdRoute = SpallProjectsIdRouteImport.update({
+  id: '/spall/projects/$id',
+  path: '/spall/projects/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/photos': typeof PhotosRoute
-  '/reports': typeof ReportsRoute
-  '/settings': typeof SettingsRoute
-  '/standards': typeof StandardsRoute
-  '/defects/$id': typeof DefectsIdRoute
-  '/inspections/new': typeof InspectionsNewRoute
-  '/projects/$id': typeof ProjectsIdRoute
-  '/defects/': typeof DefectsIndexRoute
-  '/inspections/': typeof InspectionsIndexRoute
-  '/projects/': typeof ProjectsIndexRoute
+  '/spall/photos': typeof SpallPhotosRoute
+  '/spall/reports': typeof SpallReportsRoute
+  '/spall/settings': typeof SpallSettingsRoute
+  '/spall/standards': typeof SpallStandardsRoute
+  '/spall/': typeof SpallIndexRoute
+  '/spall/defects/$id': typeof SpallDefectsIdRoute
+  '/spall/inspections/new': typeof SpallInspectionsNewRoute
+  '/spall/projects/$id': typeof SpallProjectsIdRoute
+  '/spall/defects/': typeof SpallDefectsIndexRoute
+  '/spall/inspections/': typeof SpallInspectionsIndexRoute
+  '/spall/projects/': typeof SpallProjectsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/photos': typeof PhotosRoute
-  '/reports': typeof ReportsRoute
-  '/settings': typeof SettingsRoute
-  '/standards': typeof StandardsRoute
-  '/defects/$id': typeof DefectsIdRoute
-  '/inspections/new': typeof InspectionsNewRoute
-  '/projects/$id': typeof ProjectsIdRoute
-  '/defects': typeof DefectsIndexRoute
-  '/inspections': typeof InspectionsIndexRoute
-  '/projects': typeof ProjectsIndexRoute
+  '/spall/photos': typeof SpallPhotosRoute
+  '/spall/reports': typeof SpallReportsRoute
+  '/spall/settings': typeof SpallSettingsRoute
+  '/spall/standards': typeof SpallStandardsRoute
+  '/spall': typeof SpallIndexRoute
+  '/spall/defects/$id': typeof SpallDefectsIdRoute
+  '/spall/inspections/new': typeof SpallInspectionsNewRoute
+  '/spall/projects/$id': typeof SpallProjectsIdRoute
+  '/spall/defects': typeof SpallDefectsIndexRoute
+  '/spall/inspections': typeof SpallInspectionsIndexRoute
+  '/spall/projects': typeof SpallProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/photos': typeof PhotosRoute
-  '/reports': typeof ReportsRoute
-  '/settings': typeof SettingsRoute
-  '/standards': typeof StandardsRoute
-  '/defects/$id': typeof DefectsIdRoute
-  '/inspections/new': typeof InspectionsNewRoute
-  '/projects/$id': typeof ProjectsIdRoute
-  '/defects/': typeof DefectsIndexRoute
-  '/inspections/': typeof InspectionsIndexRoute
-  '/projects/': typeof ProjectsIndexRoute
+  '/spall/photos': typeof SpallPhotosRoute
+  '/spall/reports': typeof SpallReportsRoute
+  '/spall/settings': typeof SpallSettingsRoute
+  '/spall/standards': typeof SpallStandardsRoute
+  '/spall/': typeof SpallIndexRoute
+  '/spall/defects/$id': typeof SpallDefectsIdRoute
+  '/spall/inspections/new': typeof SpallInspectionsNewRoute
+  '/spall/projects/$id': typeof SpallProjectsIdRoute
+  '/spall/defects/': typeof SpallDefectsIndexRoute
+  '/spall/inspections/': typeof SpallInspectionsIndexRoute
+  '/spall/projects/': typeof SpallProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/photos'
-    | '/reports'
-    | '/settings'
-    | '/standards'
-    | '/defects/$id'
-    | '/inspections/new'
-    | '/projects/$id'
-    | '/defects/'
-    | '/inspections/'
-    | '/projects/'
+    | '/spall/photos'
+    | '/spall/reports'
+    | '/spall/settings'
+    | '/spall/standards'
+    | '/spall/'
+    | '/spall/defects/$id'
+    | '/spall/inspections/new'
+    | '/spall/projects/$id'
+    | '/spall/defects/'
+    | '/spall/inspections/'
+    | '/spall/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/photos'
-    | '/reports'
-    | '/settings'
-    | '/standards'
-    | '/defects/$id'
-    | '/inspections/new'
-    | '/projects/$id'
-    | '/defects'
-    | '/inspections'
-    | '/projects'
+    | '/spall/photos'
+    | '/spall/reports'
+    | '/spall/settings'
+    | '/spall/standards'
+    | '/spall'
+    | '/spall/defects/$id'
+    | '/spall/inspections/new'
+    | '/spall/projects/$id'
+    | '/spall/defects'
+    | '/spall/inspections'
+    | '/spall/projects'
   id:
     | '__root__'
-    | '/'
-    | '/photos'
-    | '/reports'
-    | '/settings'
-    | '/standards'
-    | '/defects/$id'
-    | '/inspections/new'
-    | '/projects/$id'
-    | '/defects/'
-    | '/inspections/'
-    | '/projects/'
+    | '/spall/photos'
+    | '/spall/reports'
+    | '/spall/settings'
+    | '/spall/standards'
+    | '/spall/'
+    | '/spall/defects/$id'
+    | '/spall/inspections/new'
+    | '/spall/projects/$id'
+    | '/spall/defects/'
+    | '/spall/inspections/'
+    | '/spall/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  PhotosRoute: typeof PhotosRoute
-  ReportsRoute: typeof ReportsRoute
-  SettingsRoute: typeof SettingsRoute
-  StandardsRoute: typeof StandardsRoute
-  DefectsIdRoute: typeof DefectsIdRoute
-  InspectionsNewRoute: typeof InspectionsNewRoute
-  ProjectsIdRoute: typeof ProjectsIdRoute
-  DefectsIndexRoute: typeof DefectsIndexRoute
-  InspectionsIndexRoute: typeof InspectionsIndexRoute
-  ProjectsIndexRoute: typeof ProjectsIndexRoute
+  SpallPhotosRoute: typeof SpallPhotosRoute
+  SpallReportsRoute: typeof SpallReportsRoute
+  SpallSettingsRoute: typeof SpallSettingsRoute
+  SpallStandardsRoute: typeof SpallStandardsRoute
+  SpallIndexRoute: typeof SpallIndexRoute
+  SpallDefectsIdRoute: typeof SpallDefectsIdRoute
+  SpallInspectionsNewRoute: typeof SpallInspectionsNewRoute
+  SpallProjectsIdRoute: typeof SpallProjectsIdRoute
+  SpallDefectsIndexRoute: typeof SpallDefectsIndexRoute
+  SpallInspectionsIndexRoute: typeof SpallInspectionsIndexRoute
+  SpallProjectsIndexRoute: typeof SpallProjectsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/spall/': {
+      id: '/spall/'
+      path: '/spall'
+      fullPath: '/spall/'
+      preLoaderRoute: typeof SpallIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/photos': {
-      id: '/photos'
-      path: '/photos'
-      fullPath: '/photos'
-      preLoaderRoute: typeof PhotosRouteImport
+    '/spall/photos': {
+      id: '/spall/photos'
+      path: '/spall/photos'
+      fullPath: '/spall/photos'
+      preLoaderRoute: typeof SpallPhotosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/reports': {
-      id: '/reports'
-      path: '/reports'
-      fullPath: '/reports'
-      preLoaderRoute: typeof ReportsRouteImport
+    '/spall/reports': {
+      id: '/spall/reports'
+      path: '/spall/reports'
+      fullPath: '/spall/reports'
+      preLoaderRoute: typeof SpallReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
+    '/spall/settings': {
+      id: '/spall/settings'
+      path: '/spall/settings'
+      fullPath: '/spall/settings'
+      preLoaderRoute: typeof SpallSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/standards': {
-      id: '/standards'
-      path: '/standards'
-      fullPath: '/standards'
-      preLoaderRoute: typeof StandardsRouteImport
+    '/spall/standards': {
+      id: '/spall/standards'
+      path: '/spall/standards'
+      fullPath: '/spall/standards'
+      preLoaderRoute: typeof SpallStandardsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/defects/': {
-      id: '/defects/'
-      path: '/defects'
-      fullPath: '/defects/'
-      preLoaderRoute: typeof DefectsIndexRouteImport
+    '/spall/defects/': {
+      id: '/spall/defects/'
+      path: '/spall/defects'
+      fullPath: '/spall/defects/'
+      preLoaderRoute: typeof SpallDefectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/defects/$id': {
-      id: '/defects/$id'
-      path: '/defects/$id'
-      fullPath: '/defects/$id'
-      preLoaderRoute: typeof DefectsIdRouteImport
+    '/spall/defects/$id': {
+      id: '/spall/defects/$id'
+      path: '/spall/defects/$id'
+      fullPath: '/spall/defects/$id'
+      preLoaderRoute: typeof SpallDefectsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/inspections/': {
-      id: '/inspections/'
-      path: '/inspections'
-      fullPath: '/inspections/'
-      preLoaderRoute: typeof InspectionsIndexRouteImport
+    '/spall/inspections/': {
+      id: '/spall/inspections/'
+      path: '/spall/inspections'
+      fullPath: '/spall/inspections/'
+      preLoaderRoute: typeof SpallInspectionsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/inspections/new': {
-      id: '/inspections/new'
-      path: '/inspections/new'
-      fullPath: '/inspections/new'
-      preLoaderRoute: typeof InspectionsNewRouteImport
+    '/spall/inspections/new': {
+      id: '/spall/inspections/new'
+      path: '/spall/inspections/new'
+      fullPath: '/spall/inspections/new'
+      preLoaderRoute: typeof SpallInspectionsNewRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/': {
-      id: '/projects/'
-      path: '/projects'
-      fullPath: '/projects/'
-      preLoaderRoute: typeof ProjectsIndexRouteImport
+    '/spall/projects/': {
+      id: '/spall/projects/'
+      path: '/spall/projects'
+      fullPath: '/spall/projects/'
+      preLoaderRoute: typeof SpallProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/$id': {
-      id: '/projects/$id'
-      path: '/projects/$id'
-      fullPath: '/projects/$id'
-      preLoaderRoute: typeof ProjectsIdRouteImport
+    '/spall/projects/$id': {
+      id: '/spall/projects/$id'
+      path: '/spall/projects/$id'
+      fullPath: '/spall/projects/$id'
+      preLoaderRoute: typeof SpallProjectsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  PhotosRoute: PhotosRoute,
-  ReportsRoute: ReportsRoute,
-  SettingsRoute: SettingsRoute,
-  StandardsRoute: StandardsRoute,
-  DefectsIdRoute: DefectsIdRoute,
-  InspectionsNewRoute: InspectionsNewRoute,
-  ProjectsIdRoute: ProjectsIdRoute,
-  DefectsIndexRoute: DefectsIndexRoute,
-  InspectionsIndexRoute: InspectionsIndexRoute,
-  ProjectsIndexRoute: ProjectsIndexRoute,
+  SpallPhotosRoute: SpallPhotosRoute,
+  SpallReportsRoute: SpallReportsRoute,
+  SpallSettingsRoute: SpallSettingsRoute,
+  SpallStandardsRoute: SpallStandardsRoute,
+  SpallIndexRoute: SpallIndexRoute,
+  SpallDefectsIdRoute: SpallDefectsIdRoute,
+  SpallInspectionsNewRoute: SpallInspectionsNewRoute,
+  SpallProjectsIdRoute: SpallProjectsIdRoute,
+  SpallDefectsIndexRoute: SpallDefectsIndexRoute,
+  SpallInspectionsIndexRoute: SpallInspectionsIndexRoute,
+  SpallProjectsIndexRoute: SpallProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

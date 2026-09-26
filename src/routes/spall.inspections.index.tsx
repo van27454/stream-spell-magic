@@ -3,7 +3,7 @@ import { AppShell, Badge, Card } from "@/components/AppShell";
 import { useStore } from "@/lib/store";
 import { meta } from "@/lib/meta";
 
-export const Route = createFileRoute("/inspections/")({
+export const Route = createFileRoute("/spall/inspections/")({
   head: () => meta("Inspections", "All site inspections across projects, with status and defect counts."),
   component: Inspections,
 });
@@ -19,7 +19,7 @@ function Inspections() {
             {[...inspections].sort((a, b) => b.date.localeCompare(a.date)).map((i) => (
               <tr key={i.id}>
                 <td className="py-3 font-mono text-xs">{i.id}</td><td>{i.date}</td>
-                <td><Link to="/projects/$id" params={{ id: i.projectId }} className="hover:text-accent">{projects.find((p) => p.id === i.projectId)?.name}</Link></td>
+                <td><Link to="/spall/projects/$id" params={{ id: i.projectId }} className="hover:text-accent">{projects.find((p) => p.id === i.projectId)?.name}</Link></td>
                 <td>{i.structure}</td><td>{i.inspector}</td>
                 <td>{defects.filter((d) => d.inspectionId === i.id).length}</td><td><Badge value={i.status} /></td>
               </tr>

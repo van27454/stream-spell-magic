@@ -3,7 +3,7 @@ import { useState } from "react";
 import { AppShell, Card } from "@/components/AppShell";
 import { meta } from "@/lib/meta";
 
-export const Route = createFileRoute("/standards")({
+export const Route = createFileRoute("/spall/standards")({
   head: () => meta("Standards & Guidance", "Reference library of concrete inspection and repair standards."),
   component: Standards,
 });

@@ -6,7 +6,7 @@ import { AppShell, Card, Disclaimer } from "@/components/AppShell";
 import { actions, ACTIONS, CAUSES, DEFECT_TYPES, SEVERITIES, STRUCTURES, useStore, type Defect, type Level3, type Severity } from "@/lib/store";
 import { meta } from "@/lib/meta";
 
-export const Route = createFileRoute("/inspections/new")({
+export const Route = createFileRoute("/spall/inspections/new")({
   head: () => meta("New Inspection", "Guided five-step wizard to record a concrete defect inspection."),
   component: Wizard,
 });
@@ -70,7 +70,7 @@ function Wizard() {
     if (step < 4) return setStep(step + 1);
     const id = actions.addDefect(d, inspector);
     toast.success(`Defect ${id} recorded`);
-    nav({ to: "/defects/$id", params: { id } });
+    nav({ to: "/spall/defects/$id", params: { id } });
   };
   const score = riskScore(d);
   const num = (k: "length" | "width" | "depth" | "areas", label: string) => (

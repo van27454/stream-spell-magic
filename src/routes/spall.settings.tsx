@@ -4,7 +4,7 @@ import { AppShell, Card } from "@/components/AppShell";
 import { actions } from "@/lib/store";
 import { meta } from "@/lib/meta";
 
-export const Route = createFileRoute("/settings")({
+export const Route = createFileRoute("/spall/settings")({
   head: () => meta("Settings", "Workspace settings and contact information for Streamspell."),
   component: Settings,
 });

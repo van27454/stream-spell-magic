@@ -4,7 +4,7 @@ import { AppShell, Badge, Card } from "@/components/AppShell";
 import { SEVERITIES, useStore } from "@/lib/store";
 import { meta } from "@/lib/meta";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/spall/")({
   head: () => meta("Dashboard", "Overview of projects, inspections and concrete defects at a glance."),
   component: Dashboard,
 });
@@ -111,7 +111,7 @@ function Dashboard() {
           <ul className="mt-3 divide-y">
             {[...projects].sort((a, b) => b.inspectionDate.localeCompare(a.inspectionDate)).map((p) => (
               <li key={p.id} className="flex items-center justify-between gap-3 py-3">
-                <Link to="/projects/$id" params={{ id: p.id }} className="min-w-0">
+                <Link to="/spall/projects/$id" params={{ id: p.id }} className="min-w-0">
                   <div className="truncate font-medium hover:text-accent">{p.name}</div>
                   <div className="text-xs text-muted-foreground">{p.structureType} · {p.inspectionDate}</div>
                 </Link>
@@ -126,7 +126,7 @@ function Dashboard() {
             {highRisk.length === 0 && <li className="py-6 text-sm text-muted-foreground">No open high-risk defects.</li>}
             {highRisk.map((d) => (
               <li key={d.id} className="flex items-center justify-between gap-3 py-3">
-                <Link to="/defects/$id" params={{ id: d.id }} className="min-w-0">
+                <Link to="/spall/defects/$id" params={{ id: d.id }} className="min-w-0">
                   <div className="truncate font-medium hover:text-accent"><span className="font-mono text-xs text-muted-foreground">{d.id}</span> {d.type}</div>
                   <div className="truncate text-xs text-muted-foreground">{d.location} · {d.timeframe}</div>
                 </Link>

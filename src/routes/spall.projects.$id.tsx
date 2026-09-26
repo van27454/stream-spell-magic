@@ -3,7 +3,7 @@ import { AppShell, Badge, Card } from "@/components/AppShell";
 import { useStore } from "@/lib/store";
 import { meta } from "@/lib/meta";
 
-export const Route = createFileRoute("/projects/$id")({
+export const Route = createFileRoute("/spall/projects/$id")({
   head: ({ params }) => meta(`Project ${params.id}`, "Project overview with structures, inspections and defect register."),
   component: ProjectPage,
 });
@@ -12,7 +12,7 @@ function ProjectPage() {
   const { id } = Route.useParams();
   const { projects, inspections, defects } = useStore();
   const p = projects.find((x) => x.id === id);
-  if (!p) return <AppShell title="Project not found"><p className="text-muted-foreground">No project with ID {id}. <Link to="/projects" className="text-accent underline">Back to projects</Link></p></AppShell>;
+  if (!p) return <AppShell title="Project not found"><p className="text-muted-foreground">No project with ID {id}. <Link to="/spall/projects" className="text-accent underline">Back to projects</Link></p></AppShell>;
   const ds = defects.filter((d) => d.projectId === id);
   const ins = inspections.filter((i) => i.projectId === id);
   const elements = [...new Set(ds.map((d) => `${d.structure} — ${d.element}`))];
@@ -42,7 +42,7 @@ function ProjectPage() {
           <thead className="text-left text-xs uppercase tracking-wider text-muted-foreground"><tr><th className="py-2">ID</th><th>Location</th><th>Type</th><th>Severity</th><th>Status</th></tr></thead>
           <tbody className="divide-y">
             {ds.map((d) => (
-              <tr key={d.id}><td className="py-2 font-mono"><Link to="/defects/$id" params={{ id: d.id }} className="text-accent hover:underline">{d.id}</Link></td><td>{d.location}</td><td>{d.type}</td><td><Badge value={d.severity} /></td><td>{d.status}</td></tr>
+              <tr key={d.id}><td className="py-2 font-mono"><Link to="/spall/defects/$id" params={{ id: d.id }} className="text-accent hover:underline">{d.id}</Link></td><td>{d.location}</td><td>{d.type}</td><td><Badge value={d.severity} /></td><td>{d.status}</td></tr>
             ))}
           </tbody>
         </table>

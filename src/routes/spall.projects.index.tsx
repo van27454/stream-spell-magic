@@ -6,7 +6,7 @@ import { AppShell, Badge, Card } from "@/components/AppShell";
 import { actions, STRUCTURES, useStore, type Project } from "@/lib/store";
 import { meta } from "@/lib/meta";
 
-export const Route = createFileRoute("/projects/")({
+export const Route = createFileRoute("/spall/projects/")({
   head: () => meta("Projects", "Create and manage concrete inspection projects and clients."),
   component: Projects,
 });
@@ -51,7 +51,7 @@ function Projects() {
         {projects.map((p) => {
           const ds = defects.filter((d) => d.projectId === p.id);
           return (
-            <Link key={p.id} to="/projects/$id" params={{ id: p.id }} className="rounded-lg border bg-card p-5 transition-shadow hover:shadow-md">
+            <Link key={p.id} to="/spall/projects/$id" params={{ id: p.id }} className="rounded-lg border bg-card p-5 transition-shadow hover:shadow-md">
               <div className="flex items-start justify-between gap-2">
                 <span className="font-mono text-xs text-muted-foreground">{p.id}</span><Badge value={p.status} />
               </div>

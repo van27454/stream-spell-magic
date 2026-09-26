@@ -5,7 +5,7 @@ import { AppShell, Card } from "@/components/AppShell";
 import { useStore } from "@/lib/store";
 import { meta } from "@/lib/meta";
 
-export const Route = createFileRoute("/photos")({
+export const Route = createFileRoute("/spall/photos")({
   head: () => meta("Photo Analysis", "Upload site photos, mark defect areas and link them to defect records."),
   component: Photos,
 });

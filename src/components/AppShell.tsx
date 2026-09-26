@@ -3,14 +3,14 @@ import { useState, type ReactNode } from "react";
 import { LayoutDashboard, FolderKanban, ClipboardList, AlertTriangle, Camera, FileText, BookOpen, Settings, Menu, X, Plus, Mail } from "lucide-react";
 
 const NAV = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/projects", label: "Projects", icon: FolderKanban },
-  { to: "/inspections", label: "Inspections", icon: ClipboardList },
-  { to: "/defects", label: "Defects", icon: AlertTriangle },
-  { to: "/photos", label: "Photo Analysis", icon: Camera },
-  { to: "/reports", label: "Reports", icon: FileText },
-  { to: "/standards", label: "Standards & Guidance", icon: BookOpen },
-  { to: "/settings", label: "Settings", icon: Settings },
+  { to: "/spall", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/spall/projects", label: "Projects", icon: FolderKanban },
+  { to: "/spall/inspections", label: "Inspections", icon: ClipboardList },
+  { to: "/spall/defects", label: "Defects", icon: AlertTriangle },
+  { to: "/spall/photos", label: "Photo Analysis", icon: Camera },
+  { to: "/spall/reports", label: "Reports", icon: FileText },
+  { to: "/spall/standards", label: "Standards & Guidance", icon: BookOpen },
+  { to: "/spall/settings", label: "Settings", icon: Settings },
 ] as const;
 
 function Brand() {
@@ -30,7 +30,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav className="flex flex-col gap-0.5">
       {NAV.map(({ to, label, icon: Icon }) => {
-        const active = to === "/" ? path === "/" : path.startsWith(to);
+        const active = to === "/spall" ? path === "/spall" || path === "/spall/" : path.startsWith(to);
         return (
           <Link
             key={to}
@@ -79,7 +79,7 @@ export function AppShell({ title, actions, children }: { title: string; actions?
           <h1 className="truncate font-display text-lg font-bold tracking-tight sm:text-xl lg:col-start-1 lg:col-end-3">{title}</h1>
           <div className="flex shrink-0 items-center gap-2">
             {actions ?? (
-              <Link to="/inspections/new" className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-2 text-sm font-semibold text-accent-foreground hover:bg-accent/90">
+              <Link to="/spall/inspections/new" className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-2 text-sm font-semibold text-accent-foreground hover:bg-accent/90">
                 <Plus className="h-4 w-4" /> <span className="hidden sm:inline">New Inspection</span>
               </Link>
             )}

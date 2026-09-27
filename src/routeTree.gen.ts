@@ -9,6 +9,23 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as BookRouteImport } from './routes/book'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as InnerCircleRouteImport } from './routes/inner-circle'
+import { Route as MembershipRouteImport } from './routes/membership'
+import { Route as OracleRouteImport } from './routes/oracle'
+import { Route as PractitionersRouteImport } from './routes/practitioners'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SafetyRouteImport } from './routes/safety'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as SpallIndexRouteImport } from './routes/spall.index'
 import { Route as SpallPhotosRouteImport } from './routes/spall.photos'
 import { Route as SpallReportsRouteImport } from './routes/spall.reports'
@@ -21,6 +38,91 @@ import { Route as SpallInspectionsNewRouteImport } from './routes/spall.inspecti
 import { Route as SpallProjectsIndexRouteImport } from './routes/spall.projects.index'
 import { Route as SpallProjectsIdRouteImport } from './routes/spall.projects.$id'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookRoute = BookRouteImport.update({
+  id: '/book',
+  path: '/book',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InnerCircleRoute = InnerCircleRouteImport.update({
+  id: '/inner-circle',
+  path: '/inner-circle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MembershipRoute = MembershipRouteImport.update({
+  id: '/membership',
+  path: '/membership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OracleRoute = OracleRouteImport.update({
+  id: '/oracle',
+  path: '/oracle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PractitionersRoute = PractitionersRouteImport.update({
+  id: '/practitioners',
+  path: '/practitioners',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SafetyRoute = SafetyRouteImport.update({
+  id: '/safety',
+  path: '/safety',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SpallIndexRoute = SpallIndexRouteImport.update({
   id: '/spall/',
   path: '/spall/',
@@ -78,10 +180,27 @@ const SpallProjectsIdRoute = SpallProjectsIdRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
+  '/book': typeof BookRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/faq': typeof FaqRoute
+  '/inner-circle': typeof InnerCircleRoute
+  '/membership': typeof MembershipRoute
+  '/oracle': typeof OracleRoute
+  '/practitioners': typeof PractitionersRoute
+  '/privacy': typeof PrivacyRoute
+  '/safety': typeof SafetyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
   '/spall/settings': typeof SpallSettingsRoute
   '/spall/standards': typeof SpallStandardsRoute
+  '/services/': typeof ServicesIndexRoute
   '/spall/': typeof SpallIndexRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
@@ -91,10 +210,27 @@ export interface FileRoutesByFullPath {
   '/spall/projects/': typeof SpallProjectsIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
+  '/book': typeof BookRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/faq': typeof FaqRoute
+  '/inner-circle': typeof InnerCircleRoute
+  '/membership': typeof MembershipRoute
+  '/oracle': typeof OracleRoute
+  '/practitioners': typeof PractitionersRoute
+  '/privacy': typeof PrivacyRoute
+  '/safety': typeof SafetyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
   '/spall/settings': typeof SpallSettingsRoute
   '/spall/standards': typeof SpallStandardsRoute
+  '/services': typeof ServicesIndexRoute
   '/spall': typeof SpallIndexRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
@@ -105,10 +241,27 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
+  '/book': typeof BookRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/faq': typeof FaqRoute
+  '/inner-circle': typeof InnerCircleRoute
+  '/membership': typeof MembershipRoute
+  '/oracle': typeof OracleRoute
+  '/practitioners': typeof PractitionersRoute
+  '/privacy': typeof PrivacyRoute
+  '/safety': typeof SafetyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
   '/spall/settings': typeof SpallSettingsRoute
   '/spall/standards': typeof SpallStandardsRoute
+  '/services/': typeof ServicesIndexRoute
   '/spall/': typeof SpallIndexRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
@@ -120,10 +273,27 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
+    | '/about'
+    | '/blog'
+    | '/book'
+    | '/contact'
+    | '/dashboard'
+    | '/faq'
+    | '/inner-circle'
+    | '/membership'
+    | '/oracle'
+    | '/practitioners'
+    | '/privacy'
+    | '/safety'
+    | '/sitemap.xml'
+    | '/terms'
+    | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
     | '/spall/settings'
     | '/spall/standards'
+    | '/services/'
     | '/spall/'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
@@ -133,10 +303,27 @@ export interface FileRouteTypes {
     | '/spall/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
+    | '/about'
+    | '/blog'
+    | '/book'
+    | '/contact'
+    | '/dashboard'
+    | '/faq'
+    | '/inner-circle'
+    | '/membership'
+    | '/oracle'
+    | '/practitioners'
+    | '/privacy'
+    | '/safety'
+    | '/sitemap.xml'
+    | '/terms'
+    | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
     | '/spall/settings'
     | '/spall/standards'
+    | '/services'
     | '/spall'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
@@ -146,10 +333,27 @@ export interface FileRouteTypes {
     | '/spall/projects'
   id:
     | '__root__'
+    | '/'
+    | '/about'
+    | '/blog'
+    | '/book'
+    | '/contact'
+    | '/dashboard'
+    | '/faq'
+    | '/inner-circle'
+    | '/membership'
+    | '/oracle'
+    | '/practitioners'
+    | '/privacy'
+    | '/safety'
+    | '/sitemap.xml'
+    | '/terms'
+    | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
     | '/spall/settings'
     | '/spall/standards'
+    | '/services/'
     | '/spall/'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
@@ -160,10 +364,27 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BlogRoute: typeof BlogRoute
+  BookRoute: typeof BookRoute
+  ContactRoute: typeof ContactRoute
+  DashboardRoute: typeof DashboardRoute
+  FaqRoute: typeof FaqRoute
+  InnerCircleRoute: typeof InnerCircleRoute
+  MembershipRoute: typeof MembershipRoute
+  OracleRoute: typeof OracleRoute
+  PractitionersRoute: typeof PractitionersRoute
+  PrivacyRoute: typeof PrivacyRoute
+  SafetyRoute: typeof SafetyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsRoute: typeof TermsRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
   SpallPhotosRoute: typeof SpallPhotosRoute
   SpallReportsRoute: typeof SpallReportsRoute
   SpallSettingsRoute: typeof SpallSettingsRoute
   SpallStandardsRoute: typeof SpallStandardsRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   SpallIndexRoute: typeof SpallIndexRoute
   SpallDefectsIdRoute: typeof SpallDefectsIdRoute
   SpallInspectionsNewRoute: typeof SpallInspectionsNewRoute
@@ -175,6 +396,125 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book': {
+      id: '/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof BookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inner-circle': {
+      id: '/inner-circle'
+      path: '/inner-circle'
+      fullPath: '/inner-circle'
+      preLoaderRoute: typeof InnerCircleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/membership': {
+      id: '/membership'
+      path: '/membership'
+      fullPath: '/membership'
+      preLoaderRoute: typeof MembershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oracle': {
+      id: '/oracle'
+      path: '/oracle'
+      fullPath: '/oracle'
+      preLoaderRoute: typeof OracleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practitioners': {
+      id: '/practitioners'
+      path: '/practitioners'
+      fullPath: '/practitioners'
+      preLoaderRoute: typeof PractitionersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safety': {
+      id: '/safety'
+      path: '/safety'
+      fullPath: '/safety'
+      preLoaderRoute: typeof SafetyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/spall/': {
       id: '/spall/'
       path: '/spall'
@@ -256,10 +596,27 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BlogRoute: BlogRoute,
+  BookRoute: BookRoute,
+  ContactRoute: ContactRoute,
+  DashboardRoute: DashboardRoute,
+  FaqRoute: FaqRoute,
+  InnerCircleRoute: InnerCircleRoute,
+  MembershipRoute: MembershipRoute,
+  OracleRoute: OracleRoute,
+  PractitionersRoute: PractitionersRoute,
+  PrivacyRoute: PrivacyRoute,
+  SafetyRoute: SafetyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsRoute: TermsRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
   SpallPhotosRoute: SpallPhotosRoute,
   SpallReportsRoute: SpallReportsRoute,
   SpallSettingsRoute: SpallSettingsRoute,
   SpallStandardsRoute: SpallStandardsRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   SpallIndexRoute: SpallIndexRoute,
   SpallDefectsIdRoute: SpallDefectsIdRoute,
   SpallInspectionsNewRoute: SpallInspectionsNewRoute,

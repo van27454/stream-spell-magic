@@ -9,6 +9,10 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as BookRouteImport } from './routes/book'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as SpallIndexRouteImport } from './routes/spall.index'
 import { Route as SpallPhotosRouteImport } from './routes/spall.photos'
 import { Route as SpallReportsRouteImport } from './routes/spall.reports'
@@ -21,6 +25,26 @@ import { Route as SpallInspectionsNewRouteImport } from './routes/spall.inspecti
 import { Route as SpallProjectsIndexRouteImport } from './routes/spall.projects.index'
 import { Route as SpallProjectsIdRouteImport } from './routes/spall.projects.$id'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookRoute = BookRouteImport.update({
+  id: '/book',
+  path: '/book',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SpallIndexRoute = SpallIndexRouteImport.update({
   id: '/spall/',
   path: '/spall/',
@@ -78,10 +102,14 @@ const SpallProjectsIdRoute = SpallProjectsIdRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof IndexRoute
+  '/book': typeof BookRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
   '/spall/settings': typeof SpallSettingsRoute
   '/spall/standards': typeof SpallStandardsRoute
+  '/services/': typeof ServicesIndexRoute
   '/spall/': typeof SpallIndexRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
@@ -91,10 +119,14 @@ export interface FileRoutesByFullPath {
   '/spall/projects/': typeof SpallProjectsIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
+  '/book': typeof BookRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
   '/spall/settings': typeof SpallSettingsRoute
   '/spall/standards': typeof SpallStandardsRoute
+  '/services': typeof ServicesIndexRoute
   '/spall': typeof SpallIndexRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
@@ -105,10 +137,14 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/book': typeof BookRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
   '/spall/settings': typeof SpallSettingsRoute
   '/spall/standards': typeof SpallStandardsRoute
+  '/services/': typeof ServicesIndexRoute
   '/spall/': typeof SpallIndexRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
@@ -120,10 +156,14 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
+    | '/book'
+    | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
     | '/spall/settings'
     | '/spall/standards'
+    | '/services/'
     | '/spall/'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
@@ -133,10 +173,14 @@ export interface FileRouteTypes {
     | '/spall/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
+    | '/book'
+    | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
     | '/spall/settings'
     | '/spall/standards'
+    | '/services'
     | '/spall'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
@@ -146,10 +190,14 @@ export interface FileRouteTypes {
     | '/spall/projects'
   id:
     | '__root__'
+    | '/'
+    | '/book'
+    | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
     | '/spall/settings'
     | '/spall/standards'
+    | '/services/'
     | '/spall/'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
@@ -160,10 +208,14 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
+  BookRoute: typeof BookRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
   SpallPhotosRoute: typeof SpallPhotosRoute
   SpallReportsRoute: typeof SpallReportsRoute
   SpallSettingsRoute: typeof SpallSettingsRoute
   SpallStandardsRoute: typeof SpallStandardsRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   SpallIndexRoute: typeof SpallIndexRoute
   SpallDefectsIdRoute: typeof SpallDefectsIdRoute
   SpallInspectionsNewRoute: typeof SpallInspectionsNewRoute
@@ -175,6 +227,34 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book': {
+      id: '/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof BookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/spall/': {
       id: '/spall/'
       path: '/spall'
@@ -256,10 +336,14 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  BookRoute: BookRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
   SpallPhotosRoute: SpallPhotosRoute,
   SpallReportsRoute: SpallReportsRoute,
   SpallSettingsRoute: SpallSettingsRoute,
   SpallStandardsRoute: SpallStandardsRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   SpallIndexRoute: SpallIndexRoute,
   SpallDefectsIdRoute: SpallDefectsIdRoute,
   SpallInspectionsNewRoute: SpallInspectionsNewRoute,

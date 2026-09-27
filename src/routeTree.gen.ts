@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -18,6 +19,11 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as InnerCircleRouteImport } from './routes/inner-circle'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as OracleRouteImport } from './routes/oracle'
+import { Route as PractitionersRouteImport } from './routes/practitioners'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SafetyRouteImport } from './routes/safety'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as SpallIndexRouteImport } from './routes/spall.index'
@@ -35,6 +41,11 @@ import { Route as SpallProjectsIdRouteImport } from './routes/spall.projects.$id
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogRoute = BlogRouteImport.update({
@@ -75,6 +86,31 @@ const MembershipRoute = MembershipRouteImport.update({
 const OracleRoute = OracleRouteImport.update({
   id: '/oracle',
   path: '/oracle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PractitionersRoute = PractitionersRouteImport.update({
+  id: '/practitioners',
+  path: '/practitioners',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SafetyRoute = SafetyRouteImport.update({
+  id: '/safety',
+  path: '/safety',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
@@ -145,6 +181,7 @@ const SpallProjectsIdRoute = SpallProjectsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
@@ -153,6 +190,11 @@ export interface FileRoutesByFullPath {
   '/inner-circle': typeof InnerCircleRoute
   '/membership': typeof MembershipRoute
   '/oracle': typeof OracleRoute
+  '/practitioners': typeof PractitionersRoute
+  '/privacy': typeof PrivacyRoute
+  '/safety': typeof SafetyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
@@ -169,6 +211,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
@@ -177,6 +220,11 @@ export interface FileRoutesByTo {
   '/inner-circle': typeof InnerCircleRoute
   '/membership': typeof MembershipRoute
   '/oracle': typeof OracleRoute
+  '/practitioners': typeof PractitionersRoute
+  '/privacy': typeof PrivacyRoute
+  '/safety': typeof SafetyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
@@ -194,6 +242,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
@@ -202,6 +251,11 @@ export interface FileRoutesById {
   '/inner-circle': typeof InnerCircleRoute
   '/membership': typeof MembershipRoute
   '/oracle': typeof OracleRoute
+  '/practitioners': typeof PractitionersRoute
+  '/privacy': typeof PrivacyRoute
+  '/safety': typeof SafetyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
@@ -220,6 +274,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/blog'
     | '/book'
     | '/contact'
@@ -228,6 +283,11 @@ export interface FileRouteTypes {
     | '/inner-circle'
     | '/membership'
     | '/oracle'
+    | '/practitioners'
+    | '/privacy'
+    | '/safety'
+    | '/sitemap.xml'
+    | '/terms'
     | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
@@ -244,6 +304,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/blog'
     | '/book'
     | '/contact'
@@ -252,6 +313,11 @@ export interface FileRouteTypes {
     | '/inner-circle'
     | '/membership'
     | '/oracle'
+    | '/practitioners'
+    | '/privacy'
+    | '/safety'
+    | '/sitemap.xml'
+    | '/terms'
     | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
@@ -268,6 +334,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/blog'
     | '/book'
     | '/contact'
@@ -276,6 +343,11 @@ export interface FileRouteTypes {
     | '/inner-circle'
     | '/membership'
     | '/oracle'
+    | '/practitioners'
+    | '/privacy'
+    | '/safety'
+    | '/sitemap.xml'
+    | '/terms'
     | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
@@ -293,6 +365,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   BlogRoute: typeof BlogRoute
   BookRoute: typeof BookRoute
   ContactRoute: typeof ContactRoute
@@ -301,6 +374,11 @@ export interface RootRouteChildren {
   InnerCircleRoute: typeof InnerCircleRoute
   MembershipRoute: typeof MembershipRoute
   OracleRoute: typeof OracleRoute
+  PractitionersRoute: typeof PractitionersRoute
+  PrivacyRoute: typeof PrivacyRoute
+  SafetyRoute: typeof SafetyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsRoute: typeof TermsRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   SpallPhotosRoute: typeof SpallPhotosRoute
   SpallReportsRoute: typeof SpallReportsRoute
@@ -323,6 +401,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog': {
@@ -379,6 +464,41 @@ declare module '@tanstack/react-router' {
       path: '/oracle'
       fullPath: '/oracle'
       preLoaderRoute: typeof OracleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/practitioners': {
+      id: '/practitioners'
+      path: '/practitioners'
+      fullPath: '/practitioners'
+      preLoaderRoute: typeof PractitionersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safety': {
+      id: '/safety'
+      path: '/safety'
+      fullPath: '/safety'
+      preLoaderRoute: typeof SafetyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/': {
@@ -477,6 +597,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   BlogRoute: BlogRoute,
   BookRoute: BookRoute,
   ContactRoute: ContactRoute,
@@ -485,6 +606,11 @@ const rootRouteChildren: RootRouteChildren = {
   InnerCircleRoute: InnerCircleRoute,
   MembershipRoute: MembershipRoute,
   OracleRoute: OracleRoute,
+  PractitionersRoute: PractitionersRoute,
+  PrivacyRoute: PrivacyRoute,
+  SafetyRoute: SafetyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsRoute: TermsRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   SpallPhotosRoute: SpallPhotosRoute,
   SpallReportsRoute: SpallReportsRoute,

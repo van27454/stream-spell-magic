@@ -10,7 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BookRouteImport } from './routes/book'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as InnerCircleRouteImport } from './routes/inner-circle'
+import { Route as MembershipRouteImport } from './routes/membership'
+import { Route as OracleRouteImport } from './routes/oracle'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as SpallIndexRouteImport } from './routes/spall.index'
@@ -30,9 +37,44 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BookRoute = BookRouteImport.update({
   id: '/book',
   path: '/book',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InnerCircleRoute = InnerCircleRouteImport.update({
+  id: '/inner-circle',
+  path: '/inner-circle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MembershipRoute = MembershipRouteImport.update({
+  id: '/membership',
+  path: '/membership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OracleRoute = OracleRouteImport.update({
+  id: '/oracle',
+  path: '/oracle',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
@@ -103,7 +145,14 @@ const SpallProjectsIdRoute = SpallProjectsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/blog': typeof BlogRoute
   '/book': typeof BookRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/faq': typeof FaqRoute
+  '/inner-circle': typeof InnerCircleRoute
+  '/membership': typeof MembershipRoute
+  '/oracle': typeof OracleRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
@@ -120,7 +169,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/blog': typeof BlogRoute
   '/book': typeof BookRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/faq': typeof FaqRoute
+  '/inner-circle': typeof InnerCircleRoute
+  '/membership': typeof MembershipRoute
+  '/oracle': typeof OracleRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
@@ -138,7 +194,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/blog': typeof BlogRoute
   '/book': typeof BookRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/faq': typeof FaqRoute
+  '/inner-circle': typeof InnerCircleRoute
+  '/membership': typeof MembershipRoute
+  '/oracle': typeof OracleRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
@@ -157,7 +220,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/blog'
     | '/book'
+    | '/contact'
+    | '/dashboard'
+    | '/faq'
+    | '/inner-circle'
+    | '/membership'
+    | '/oracle'
     | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
@@ -174,7 +244,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/blog'
     | '/book'
+    | '/contact'
+    | '/dashboard'
+    | '/faq'
+    | '/inner-circle'
+    | '/membership'
+    | '/oracle'
     | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
@@ -191,7 +268,14 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/blog'
     | '/book'
+    | '/contact'
+    | '/dashboard'
+    | '/faq'
+    | '/inner-circle'
+    | '/membership'
+    | '/oracle'
     | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
@@ -209,7 +293,14 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BlogRoute: typeof BlogRoute
   BookRoute: typeof BookRoute
+  ContactRoute: typeof ContactRoute
+  DashboardRoute: typeof DashboardRoute
+  FaqRoute: typeof FaqRoute
+  InnerCircleRoute: typeof InnerCircleRoute
+  MembershipRoute: typeof MembershipRoute
+  OracleRoute: typeof OracleRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   SpallPhotosRoute: typeof SpallPhotosRoute
   SpallReportsRoute: typeof SpallReportsRoute
@@ -234,11 +325,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/book': {
       id: '/book'
       path: '/book'
       fullPath: '/book'
       preLoaderRoute: typeof BookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inner-circle': {
+      id: '/inner-circle'
+      path: '/inner-circle'
+      fullPath: '/inner-circle'
+      preLoaderRoute: typeof InnerCircleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/membership': {
+      id: '/membership'
+      path: '/membership'
+      fullPath: '/membership'
+      preLoaderRoute: typeof MembershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oracle': {
+      id: '/oracle'
+      path: '/oracle'
+      fullPath: '/oracle'
+      preLoaderRoute: typeof OracleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/': {
@@ -337,7 +477,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BlogRoute: BlogRoute,
   BookRoute: BookRoute,
+  ContactRoute: ContactRoute,
+  DashboardRoute: DashboardRoute,
+  FaqRoute: FaqRoute,
+  InnerCircleRoute: InnerCircleRoute,
+  MembershipRoute: MembershipRoute,
+  OracleRoute: OracleRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   SpallPhotosRoute: SpallPhotosRoute,
   SpallReportsRoute: SpallReportsRoute,

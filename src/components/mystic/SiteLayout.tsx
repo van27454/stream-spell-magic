@@ -119,13 +119,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
           <div className="text-sm">
             <div className="eyebrow mb-3">Explore</div>
-            {[["/services", "Services"], ["/practitioners", "Practitioners"], ["/oracle", "Oracle Forecasts"], ["/blog", "Mystical Journal"], ["/faq", "FAQ"], ["/contact", "Contact"]] as const.map(([to, l]) => (
+            {([["/services", "Services"], ["/practitioners", "Practitioners"], ["/oracle", "Oracle Forecasts"], ["/blog", "Mystical Journal"], ["/faq", "FAQ"], ["/contact", "Contact"]] as const).map(([to, l]) => (
               <Link key={to} to={to} className="block py-1 text-muted-foreground hover:text-foreground">{l}</Link>
             ))}
           </div>
           <div className="text-sm">
             <div className="eyebrow mb-3">Care</div>
-            {[["/safety", "Responsible Practice"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"]] as const.map(([to, l]) => (
+            {([["/safety", "Responsible Practice"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"]] as const).map(([to, l]) => (
               <Link key={to} to={to} className="block py-1 text-muted-foreground hover:text-foreground">{l}</Link>
             ))}
           </div>

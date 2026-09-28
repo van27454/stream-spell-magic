@@ -29,7 +29,7 @@ function Home() {
             <Link to="/services" className="btn-ghost">Explore services</Link>
           </div>
         </div>
-        <div className="relative mx-auto aspect-square w-full max-w-md">
+        <div className="relative mx-auto h-80 w-80 sm:h-[420px] sm:w-[420px]">
           <Orrery className="absolute inset-0" />
           <MoonPhase className="absolute right-2 top-4 h-14 w-14 animate-floaty" />
           <Candle className="absolute bottom-0 left-4 scale-75" />

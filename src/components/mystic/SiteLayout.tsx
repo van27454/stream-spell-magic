@@ -170,7 +170,7 @@ export function Candle({ className = "" }: { className?: string }) {
 
 export function Orrery({ className = "" }: { className?: string }) {
   return (
-    <div className={`relative [perspective:900px] ${className}`} aria-hidden>
+    <div className={`[perspective:900px] ${className}`} aria-hidden>
       <div className="absolute inset-0 animate-spinY">
         {[0, 60, 120].map((r) => (
           <div key={r} className="absolute inset-0 rounded-full border border-gold/40" style={{ transform: `rotateY(${r}deg)` }} />

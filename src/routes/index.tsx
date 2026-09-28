@@ -31,8 +31,8 @@ function Home() {
         </div>
         <div className="relative mx-auto h-80 w-80 sm:h-[420px] sm:w-[420px]">
           <Orrery className="absolute inset-0" />
-          <MoonPhase className="absolute right-2 top-4 h-14 w-14 animate-floaty" />
-          <Candle className="absolute bottom-0 left-4 scale-75" />
+          <div className="absolute right-0 top-2 animate-floaty"><MoonPhase className="h-14 w-14" /></div>
+          <div className="absolute bottom-2 left-2 scale-75"><Candle /></div>
         </div>
       </section>
 

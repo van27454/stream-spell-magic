@@ -7,7 +7,7 @@ import { SERVICES, SITE } from "@/lib/mystic-content";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/book")({
-  validateSearch: (s: Record<string, unknown>) => ({ service: typeof s.service === "string" ? s.service : undefined }),
+  validateSearch: (s: Record<string, unknown>): { service?: string } => (typeof s.service === "string" ? { service: s.service } : {}),
   head: () => seo("Book a Spiritual Consultation", "Book a private mystical reading or ritual consultation by video with Streamspell."),
   component: Book,
 });

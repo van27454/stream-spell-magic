@@ -21,7 +21,7 @@ function Contact() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const r = schema.safeParse(f);
-    if (!r.success) return setErr(Object.fromEntries(r.error.issues.map((i) => [i.path[0], i.message])));
+    if (!r.success) { setErr(Object.fromEntries(r.error.issues.map((i) => [String(i.path[0]), i.message]))); return; }
     setErr({});
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("Message from " + r.data.name)}&body=${encodeURIComponent(r.data.message)}`;
   };

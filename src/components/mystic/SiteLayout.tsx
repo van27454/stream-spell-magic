@@ -28,7 +28,7 @@ function StarField() {
         if (!reduce) { s.x = (s.x + s.vx + 1) % 1; s.y = (s.y + s.vy + 1) % 1; s.t += 0.02; }
       }
       for (let i = 0; i < stars.length; i++) for (let j = i + 1; j < stars.length; j++) {
-        const a = stars[i], b = stars[j];
+        const a = stars[i]!, b = stars[j]!;
         const dx = (a.x - b.x) * w, dy = (a.y - b.y) * h, d = Math.hypot(dx, dy);
         if (d < 130 * devicePixelRatio) { ctx.strokeStyle = `rgba(212,175,55,${0.09 * (1 - d / (130 * devicePixelRatio))})`; ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(a.x * w, a.y * h); ctx.lineTo(b.x * w, b.y * h); ctx.stroke(); }
       }
@@ -53,13 +53,14 @@ function MouseGlow() {
 
 export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
   useEffect(() => {
     const el = ref.current!;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add("in"); io.disconnect(); } }, { threshold: 0.12 });
+    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold: 0.05 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
+  return <div ref={ref} className={`reveal ${inView ? "in" : ""} ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
 }
 
 function Logo() {
@@ -119,13 +120,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
           <div className="text-sm">
             <div className="eyebrow mb-3">Explore</div>
-            {[["/services", "Services"], ["/practitioners", "Practitioners"], ["/oracle", "Oracle Forecasts"], ["/blog", "Mystical Journal"], ["/faq", "FAQ"], ["/contact", "Contact"]].map(([to, l]) => (
+            {([["/services", "Services"], ["/practitioners", "Practitioners"], ["/oracle", "Oracle Forecasts"], ["/blog", "Mystical Journal"], ["/faq", "FAQ"], ["/contact", "Contact"]] as const).map(([to, l]) => (
               <Link key={to} to={to} className="block py-1 text-muted-foreground hover:text-foreground">{l}</Link>
             ))}
           </div>
           <div className="text-sm">
             <div className="eyebrow mb-3">Care</div>
-            {[["/safety", "Responsible Practice"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"]].map(([to, l]) => (
+            {([["/safety", "Responsible Practice"], ["/privacy", "Privacy Policy"], ["/terms", "Terms of Service"]] as const).map(([to, l]) => (
               <Link key={to} to={to} className="block py-1 text-muted-foreground hover:text-foreground">{l}</Link>
             ))}
           </div>
@@ -169,7 +170,7 @@ export function Candle({ className = "" }: { className?: string }) {
 
 export function Orrery({ className = "" }: { className?: string }) {
   return (
-    <div className={`relative [perspective:900px] ${className}`} aria-hidden>
+    <div className={`[perspective:900px] ${className}`} aria-hidden>
       <div className="absolute inset-0 animate-spinY">
         {[0, 60, 120].map((r) => (
           <div key={r} className="absolute inset-0 rounded-full border border-gold/40" style={{ transform: `rotateY(${r}deg)` }} />

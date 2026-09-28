@@ -29,8 +29,8 @@ function Contact() {
     <SiteLayout>
       <PageHero eyebrow="Contact" title="Write to us">We read every message personally and reply within one working day. <br /><a href={`mailto:${SITE.email}`} className="text-gold-soft hover:underline">{SITE.email}</a></PageHero>
       <form onSubmit={submit} noValidate className="glass mx-auto max-w-xl space-y-5 p-8">
-        <label className="block text-sm">Your name<input className="input-mystic mt-1.5" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />{err.name && <p className="mt-1 text-xs text-destructive">{err.name}</p>}</label>
-        <label className="block text-sm">Message<textarea rows={6} className="input-mystic mt-1.5" value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} />{err.message && <p className="mt-1 text-xs text-destructive">{err.message}</p>}</label>
+        <label className="block text-sm">Your name<input className="input-mystic mt-1.5" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />{err["name"] && <p className="mt-1 text-xs text-destructive">{err["name"]}</p>}</label>
+        <label className="block text-sm">Message<textarea rows={6} className="input-mystic mt-1.5" value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} />{err["message"] && <p className="mt-1 text-xs text-destructive">{err["message"]}</p>}</label>
         <button className="btn-gold w-full">Send message</button>
       </form>
     </SiteLayout>

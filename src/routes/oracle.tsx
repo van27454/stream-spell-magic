@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHero, Reveal, MoonPhase } from "@/components/mystic/SiteLayout";
 import { FORECASTS } from "@/lib/mystic-content";
 import { seo } from "@/lib/seo";
+import { AskOracle } from "@/components/mystic/AskOracle";
 
 export const Route = createFileRoute("/oracle")({
   head: () => seo("Oracle Forecasts — Monthly Readings by Sign", "Monthly oracle readings and mystical symbolism for every zodiac sign, written for reflection and personal transformation."),
@@ -16,6 +17,8 @@ function Oracle() {
         <MoonPhase className="mx-auto mb-6 h-20 w-20" />
         Gentle themes for each sign, written to spark reflection — not to decide for you.
       </PageHero>
+      <AskOracle />
+      <div className="h-16" />
       <div className="mx-auto grid max-w-6xl gap-5 px-5 sm:grid-cols-2 lg:grid-cols-3">
         {FORECASTS.map((f, i) => (
           <Reveal key={f.sign} delay={(i % 3) * 90} className="glass glass-hover p-7">

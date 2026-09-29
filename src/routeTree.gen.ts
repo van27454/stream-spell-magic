@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -31,6 +33,7 @@ import { Route as SpallPhotosRouteImport } from './routes/spall.photos'
 import { Route as SpallReportsRouteImport } from './routes/spall.reports'
 import { Route as SpallSettingsRouteImport } from './routes/spall.settings'
 import { Route as SpallStandardsRouteImport } from './routes/spall.standards'
+import { Route as AuthenticatedAdminReadingsRouteImport } from './routes/_authenticated/admin.readings'
 import { Route as SpallDefectsIndexRouteImport } from './routes/spall.defects.index'
 import { Route as SpallDefectsIdRouteImport } from './routes/spall.defects.$id'
 import { Route as SpallInspectionsIndexRouteImport } from './routes/spall.inspections.index'
@@ -43,9 +46,18 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogRoute = BlogRouteImport.update({
@@ -148,6 +160,12 @@ const SpallStandardsRoute = SpallStandardsRouteImport.update({
   path: '/spall/standards',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminReadingsRoute =
+  AuthenticatedAdminReadingsRouteImport.update({
+    id: '/admin/readings',
+    path: '/admin/readings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const SpallDefectsIndexRoute = SpallDefectsIndexRouteImport.update({
   id: '/spall/defects/',
   path: '/spall/defects/',
@@ -182,6 +200,7 @@ const SpallProjectsIdRoute = SpallProjectsIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
@@ -202,6 +221,7 @@ export interface FileRoutesByFullPath {
   '/spall/standards': typeof SpallStandardsRoute
   '/services/': typeof ServicesIndexRoute
   '/spall/': typeof SpallIndexRoute
+  '/admin/readings': typeof AuthenticatedAdminReadingsRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
   '/spall/projects/$id': typeof SpallProjectsIdRoute
@@ -212,6 +232,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
@@ -232,6 +253,7 @@ export interface FileRoutesByTo {
   '/spall/standards': typeof SpallStandardsRoute
   '/services': typeof ServicesIndexRoute
   '/spall': typeof SpallIndexRoute
+  '/admin/readings': typeof AuthenticatedAdminReadingsRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
   '/spall/projects/$id': typeof SpallProjectsIdRoute
@@ -242,7 +264,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
@@ -263,6 +287,7 @@ export interface FileRoutesById {
   '/spall/standards': typeof SpallStandardsRoute
   '/services/': typeof ServicesIndexRoute
   '/spall/': typeof SpallIndexRoute
+  '/_authenticated/admin/readings': typeof AuthenticatedAdminReadingsRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
   '/spall/projects/$id': typeof SpallProjectsIdRoute
@@ -275,6 +300,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/auth'
     | '/blog'
     | '/book'
     | '/contact'
@@ -295,6 +321,7 @@ export interface FileRouteTypes {
     | '/spall/standards'
     | '/services/'
     | '/spall/'
+    | '/admin/readings'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
     | '/spall/projects/$id'
@@ -305,6 +332,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/auth'
     | '/blog'
     | '/book'
     | '/contact'
@@ -325,6 +353,7 @@ export interface FileRouteTypes {
     | '/spall/standards'
     | '/services'
     | '/spall'
+    | '/admin/readings'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
     | '/spall/projects/$id'
@@ -334,7 +363,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
+    | '/auth'
     | '/blog'
     | '/book'
     | '/contact'
@@ -355,6 +386,7 @@ export interface FileRouteTypes {
     | '/spall/standards'
     | '/services/'
     | '/spall/'
+    | '/_authenticated/admin/readings'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
     | '/spall/projects/$id'
@@ -365,7 +397,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRoute
   BookRoute: typeof BookRoute
   ContactRoute: typeof ContactRoute
@@ -403,11 +437,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog': {
@@ -550,6 +598,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpallStandardsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/readings': {
+      id: '/_authenticated/admin/readings'
+      path: '/admin/readings'
+      fullPath: '/admin/readings'
+      preLoaderRoute: typeof AuthenticatedAdminReadingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/spall/defects/': {
       id: '/spall/defects/'
       path: '/spall/defects'
@@ -595,9 +650,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminReadingsRoute: typeof AuthenticatedAdminReadingsRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminReadingsRoute: AuthenticatedAdminReadingsRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AuthRoute: AuthRoute,
   BlogRoute: BlogRoute,
   BookRoute: BookRoute,
   ContactRoute: ContactRoute,

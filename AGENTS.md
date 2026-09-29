@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- Oracle readings are saved server-side with the admin client after generation; only users with the admin role (user_roles + has_role) can read them — visitors are anonymous.
+- Owner pages live under _authenticated/ (ssr:false gate) with sign-in at /auth.

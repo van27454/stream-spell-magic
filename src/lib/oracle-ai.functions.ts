@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 export const askOracle = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ question: z.string().trim().min(5).max(500), sign: z.string().max(20).optional() }).parse(d))
+  .validator((d) => z.object({ question: z.string().trim().min(5).max(500), sign: z.string().max(20).optional() }).parse(d))
   .handler(async ({ data }) => {
     const apiKey = process.env["LOVABLE_API_KEY"];
     if (!apiKey) return { ok: false as const, error: "The oracle is resting right now. Please try again later." };

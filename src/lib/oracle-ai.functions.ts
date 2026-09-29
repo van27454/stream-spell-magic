@@ -23,6 +23,11 @@ export const askOracle = createServerFn({ method: "POST" })
       });
       const text = (await result.text).trim();
       if (!text) return { ok: false as const, error: "The oracle could not answer that question. Please ask something else." };
+      try {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { error } = await supabaseAdmin.from("oracle_readings").insert({ question: data.question, sign: data.sign ?? null, reading: text });
+        if (error) console.error("save reading failed", error.message);
+      } catch (e) { console.error("save reading failed", e); }
       return { ok: true as const, text };
     } catch (e) {
       const status = (e as { statusCode?: number }).statusCode;

@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /dashboard
 Disallow: /spall
+Disallow: /admin
+Disallow: /auth
 Sitemap: /sitemap.xml

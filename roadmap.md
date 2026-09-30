@@ -7,3 +7,6 @@
 ## Spall inspection app (/spall)
 - [x] Dashboard, projects, wizard, defects, photos, reports, standards, settings (local data)
 - [ ] Accounts/roles + cloud DB, photo storage + AI indicators, Spall AI, map view
+## Spall consulting site (/consulting)
+- [x] Home, Services, Process, Case Studies, Pricing, Request Consultation form
+- [ ] Book/Contact/Request forms send straight to inbox — waiting on email domain setup

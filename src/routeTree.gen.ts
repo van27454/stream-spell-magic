@@ -26,6 +26,12 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ConsultingIndexRouteImport } from './routes/consulting.index'
+import { Route as ConsultingCaseStudiesRouteImport } from './routes/consulting.case-studies'
+import { Route as ConsultingPricingRouteImport } from './routes/consulting.pricing'
+import { Route as ConsultingProcessRouteImport } from './routes/consulting.process'
+import { Route as ConsultingRequestRouteImport } from './routes/consulting.request'
+import { Route as ConsultingServicesRouteImport } from './routes/consulting.services'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as SpallIndexRouteImport } from './routes/spall.index'
@@ -125,6 +131,36 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConsultingIndexRoute = ConsultingIndexRouteImport.update({
+  id: '/consulting/',
+  path: '/consulting/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultingCaseStudiesRoute = ConsultingCaseStudiesRouteImport.update({
+  id: '/consulting/case-studies',
+  path: '/consulting/case-studies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultingPricingRoute = ConsultingPricingRouteImport.update({
+  id: '/consulting/pricing',
+  path: '/consulting/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultingProcessRoute = ConsultingProcessRouteImport.update({
+  id: '/consulting/process',
+  path: '/consulting/process',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultingRequestRoute = ConsultingRequestRouteImport.update({
+  id: '/consulting/request',
+  path: '/consulting/request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultingServicesRoute = ConsultingServicesRouteImport.update({
+  id: '/consulting/services',
+  path: '/consulting/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
@@ -214,11 +250,17 @@ export interface FileRoutesByFullPath {
   '/safety': typeof SafetyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/consulting/case-studies': typeof ConsultingCaseStudiesRoute
+  '/consulting/pricing': typeof ConsultingPricingRoute
+  '/consulting/process': typeof ConsultingProcessRoute
+  '/consulting/request': typeof ConsultingRequestRoute
+  '/consulting/services': typeof ConsultingServicesRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
   '/spall/settings': typeof SpallSettingsRoute
   '/spall/standards': typeof SpallStandardsRoute
+  '/consulting/': typeof ConsultingIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/spall/': typeof SpallIndexRoute
   '/admin/readings': typeof AuthenticatedAdminReadingsRoute
@@ -246,11 +288,17 @@ export interface FileRoutesByTo {
   '/safety': typeof SafetyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/consulting/case-studies': typeof ConsultingCaseStudiesRoute
+  '/consulting/pricing': typeof ConsultingPricingRoute
+  '/consulting/process': typeof ConsultingProcessRoute
+  '/consulting/request': typeof ConsultingRequestRoute
+  '/consulting/services': typeof ConsultingServicesRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
   '/spall/settings': typeof SpallSettingsRoute
   '/spall/standards': typeof SpallStandardsRoute
+  '/consulting': typeof ConsultingIndexRoute
   '/services': typeof ServicesIndexRoute
   '/spall': typeof SpallIndexRoute
   '/admin/readings': typeof AuthenticatedAdminReadingsRoute
@@ -280,11 +328,17 @@ export interface FileRoutesById {
   '/safety': typeof SafetyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/consulting/case-studies': typeof ConsultingCaseStudiesRoute
+  '/consulting/pricing': typeof ConsultingPricingRoute
+  '/consulting/process': typeof ConsultingProcessRoute
+  '/consulting/request': typeof ConsultingRequestRoute
+  '/consulting/services': typeof ConsultingServicesRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/spall/photos': typeof SpallPhotosRoute
   '/spall/reports': typeof SpallReportsRoute
   '/spall/settings': typeof SpallSettingsRoute
   '/spall/standards': typeof SpallStandardsRoute
+  '/consulting/': typeof ConsultingIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/spall/': typeof SpallIndexRoute
   '/_authenticated/admin/readings': typeof AuthenticatedAdminReadingsRoute
@@ -314,11 +368,17 @@ export interface FileRouteTypes {
     | '/safety'
     | '/sitemap.xml'
     | '/terms'
+    | '/consulting/case-studies'
+    | '/consulting/pricing'
+    | '/consulting/process'
+    | '/consulting/request'
+    | '/consulting/services'
     | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
     | '/spall/settings'
     | '/spall/standards'
+    | '/consulting/'
     | '/services/'
     | '/spall/'
     | '/admin/readings'
@@ -346,11 +406,17 @@ export interface FileRouteTypes {
     | '/safety'
     | '/sitemap.xml'
     | '/terms'
+    | '/consulting/case-studies'
+    | '/consulting/pricing'
+    | '/consulting/process'
+    | '/consulting/request'
+    | '/consulting/services'
     | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
     | '/spall/settings'
     | '/spall/standards'
+    | '/consulting'
     | '/services'
     | '/spall'
     | '/admin/readings'
@@ -379,11 +445,17 @@ export interface FileRouteTypes {
     | '/safety'
     | '/sitemap.xml'
     | '/terms'
+    | '/consulting/case-studies'
+    | '/consulting/pricing'
+    | '/consulting/process'
+    | '/consulting/request'
+    | '/consulting/services'
     | '/services/$slug'
     | '/spall/photos'
     | '/spall/reports'
     | '/spall/settings'
     | '/spall/standards'
+    | '/consulting/'
     | '/services/'
     | '/spall/'
     | '/_authenticated/admin/readings'
@@ -413,11 +485,17 @@ export interface RootRouteChildren {
   SafetyRoute: typeof SafetyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  ConsultingCaseStudiesRoute: typeof ConsultingCaseStudiesRoute
+  ConsultingPricingRoute: typeof ConsultingPricingRoute
+  ConsultingProcessRoute: typeof ConsultingProcessRoute
+  ConsultingRequestRoute: typeof ConsultingRequestRoute
+  ConsultingServicesRoute: typeof ConsultingServicesRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   SpallPhotosRoute: typeof SpallPhotosRoute
   SpallReportsRoute: typeof SpallReportsRoute
   SpallSettingsRoute: typeof SpallSettingsRoute
   SpallStandardsRoute: typeof SpallStandardsRoute
+  ConsultingIndexRoute: typeof ConsultingIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   SpallIndexRoute: typeof SpallIndexRoute
   SpallDefectsIdRoute: typeof SpallDefectsIdRoute
@@ -547,6 +625,48 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consulting/': {
+      id: '/consulting/'
+      path: '/consulting'
+      fullPath: '/consulting/'
+      preLoaderRoute: typeof ConsultingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consulting/case-studies': {
+      id: '/consulting/case-studies'
+      path: '/consulting/case-studies'
+      fullPath: '/consulting/case-studies'
+      preLoaderRoute: typeof ConsultingCaseStudiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consulting/pricing': {
+      id: '/consulting/pricing'
+      path: '/consulting/pricing'
+      fullPath: '/consulting/pricing'
+      preLoaderRoute: typeof ConsultingPricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consulting/process': {
+      id: '/consulting/process'
+      path: '/consulting/process'
+      fullPath: '/consulting/process'
+      preLoaderRoute: typeof ConsultingProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consulting/request': {
+      id: '/consulting/request'
+      path: '/consulting/request'
+      fullPath: '/consulting/request'
+      preLoaderRoute: typeof ConsultingRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consulting/services': {
+      id: '/consulting/services'
+      path: '/consulting/services'
+      fullPath: '/consulting/services'
+      preLoaderRoute: typeof ConsultingServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/': {
@@ -679,11 +799,17 @@ const rootRouteChildren: RootRouteChildren = {
   SafetyRoute: SafetyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  ConsultingCaseStudiesRoute: ConsultingCaseStudiesRoute,
+  ConsultingPricingRoute: ConsultingPricingRoute,
+  ConsultingProcessRoute: ConsultingProcessRoute,
+  ConsultingRequestRoute: ConsultingRequestRoute,
+  ConsultingServicesRoute: ConsultingServicesRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   SpallPhotosRoute: SpallPhotosRoute,
   SpallReportsRoute: SpallReportsRoute,
   SpallSettingsRoute: SpallSettingsRoute,
   SpallStandardsRoute: SpallStandardsRoute,
+  ConsultingIndexRoute: ConsultingIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   SpallIndexRoute: SpallIndexRoute,
   SpallDefectsIdRoute: SpallDefectsIdRoute,

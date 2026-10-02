@@ -18,8 +18,12 @@ function Auth() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => { if (data.session) nav({ to: "/admin/readings" }); });
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => { if (s) nav({ to: "/admin/readings" }); });
+    const go = async (uid: string) => {
+      const { data: admin } = await supabase.rpc("has_role", { _user_id: uid, _role: "admin" });
+      nav({ to: admin ? "/admin/readings" : "/account" });
+    };
+    supabase.auth.getSession().then(({ data }) => { if (data.session) go(data.session.user.id); });
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => { if (s) go(s.user.id); });
     return () => data.subscription.unsubscribe();
   }, [nav]);
 
@@ -39,7 +43,7 @@ function Auth() {
 
   return (
     <SiteLayout>
-      <PageHero eyebrow="Owner area" title={mode === "in" ? "Sign in" : "Create account"} />
+      <PageHero eyebrow="Your account" title={mode === "in" ? "Sign in" : "Create account"} />
       <div className="glass mx-auto max-w-md space-y-4 p-8">
         <button onClick={google} className="w-full rounded-full border border-border px-4 py-3 text-sm hover:bg-foreground/5">Continue with Google</button>
         <form onSubmit={submit} className="space-y-4">

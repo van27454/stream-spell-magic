@@ -95,14 +95,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <Link to="/dashboard" className="hidden text-sm text-foreground/75 hover:text-gold-soft sm:inline">My sanctuary</Link>
+            <Link to="/account" className="hidden text-sm text-foreground/75 hover:text-gold-soft sm:inline">My sanctuary</Link>
             <Link to="/book" className="btn-gold !px-5 !py-2.5">Book a session</Link>
             <button className="lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
           </div>
         </div>
         {open && (
           <nav className="animate-pagein border-t border-border/60 px-5 py-4 lg:hidden">
-            {[...NAV, { to: "/dashboard", label: "My sanctuary" } as const, { to: "/contact", label: "Contact" } as const].map((n) => (
+            {[...NAV, { to: "/account", label: "My sanctuary" } as const, { to: "/contact", label: "Contact" } as const].map((n) => (
               <Link key={n.to} to={n.to} className="block py-2.5 text-lg serif">{n.label}</Link>
             ))}
           </nav>

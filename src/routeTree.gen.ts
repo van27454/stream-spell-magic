@@ -26,6 +26,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as ConsultingIndexRouteImport } from './routes/consulting.index'
 import { Route as ConsultingCaseStudiesRouteImport } from './routes/consulting.case-studies'
 import { Route as ConsultingPricingRouteImport } from './routes/consulting.pricing'
@@ -130,6 +131,11 @@ const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ConsultingIndexRoute = ConsultingIndexRouteImport.update({
   id: '/consulting/',
@@ -250,6 +256,7 @@ export interface FileRoutesByFullPath {
   '/safety': typeof SafetyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/account': typeof AuthenticatedAccountRoute
   '/consulting/case-studies': typeof ConsultingCaseStudiesRoute
   '/consulting/pricing': typeof ConsultingPricingRoute
   '/consulting/process': typeof ConsultingProcessRoute
@@ -288,6 +295,7 @@ export interface FileRoutesByTo {
   '/safety': typeof SafetyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/account': typeof AuthenticatedAccountRoute
   '/consulting/case-studies': typeof ConsultingCaseStudiesRoute
   '/consulting/pricing': typeof ConsultingPricingRoute
   '/consulting/process': typeof ConsultingProcessRoute
@@ -328,6 +336,7 @@ export interface FileRoutesById {
   '/safety': typeof SafetyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/consulting/case-studies': typeof ConsultingCaseStudiesRoute
   '/consulting/pricing': typeof ConsultingPricingRoute
   '/consulting/process': typeof ConsultingProcessRoute
@@ -368,6 +377,7 @@ export interface FileRouteTypes {
     | '/safety'
     | '/sitemap.xml'
     | '/terms'
+    | '/account'
     | '/consulting/case-studies'
     | '/consulting/pricing'
     | '/consulting/process'
@@ -406,6 +416,7 @@ export interface FileRouteTypes {
     | '/safety'
     | '/sitemap.xml'
     | '/terms'
+    | '/account'
     | '/consulting/case-studies'
     | '/consulting/pricing'
     | '/consulting/process'
@@ -445,6 +456,7 @@ export interface FileRouteTypes {
     | '/safety'
     | '/sitemap.xml'
     | '/terms'
+    | '/_authenticated/account'
     | '/consulting/case-studies'
     | '/consulting/pricing'
     | '/consulting/process'
@@ -627,6 +639,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/account': {
+      id: '/_authenticated/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/consulting/': {
       id: '/consulting/'
       path: '/consulting'
@@ -771,10 +790,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
   AuthenticatedAdminReadingsRoute: typeof AuthenticatedAdminReadingsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountRoute: AuthenticatedAccountRoute,
   AuthenticatedAdminReadingsRoute: AuthenticatedAdminReadingsRoute,
 }
 

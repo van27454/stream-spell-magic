@@ -14,6 +14,30 @@ export type Database = {
   }
   public: {
     Tables: {
+      coin_transactions: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          reason: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          reason: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          reason?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       oracle_readings: {
         Row: {
           created_at: string
@@ -21,6 +45,7 @@ export type Database = {
           question: string
           reading: string
           sign: string | null
+          user_id: string | null
         }
         Insert: {
           created_at?: string
@@ -28,12 +53,38 @@ export type Database = {
           question: string
           reading: string
           sign?: string | null
+          user_id?: string | null
         }
         Update: {
           created_at?: string
           id?: string
           question?: string
           reading?: string
+          sign?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          coins: number
+          created_at: string
+          display_name: string | null
+          id: string
+          sign: string | null
+        }
+        Insert: {
+          coins?: number
+          created_at?: string
+          display_name?: string | null
+          id: string
+          sign?: string | null
+        }
+        Update: {
+          coins?: number
+          created_at?: string
+          display_name?: string | null
+          id?: string
           sign?: string | null
         }
         Relationships: []
@@ -61,12 +112,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_coins: {
+        Args: { _amount: number; _reason: string; _user_id: string }
+        Returns: number
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      spend_coins: {
+        Args: { _amount: number; _reason: string; _user_id: string }
+        Returns: number
       }
     }
     Enums: {

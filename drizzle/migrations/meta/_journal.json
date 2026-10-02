@@ -8,6 +8,13 @@
       "when": 1790645934212,
       "tag": "0000_oracle_readings",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790954653499,
+      "tag": "0001_accounts_wallet_readings",
+      "breakpoints": true
     }
   ]
 }

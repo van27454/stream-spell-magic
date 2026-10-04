@@ -18,7 +18,7 @@ export function ConsultLayout({ children }: { children: ReactNode }) {
             <span className="grid h-8 w-8 place-items-center rounded-md bg-accent font-display text-sm font-bold text-accent-foreground">S</span>
             <span className="leading-tight">
               <span className="block font-display font-bold">Streamspell</span>
-              <span className="block text-[11px] uppercase tracking-widest text-muted-foreground">Spall Consultant</span>
+              <span className="block text-[11px] uppercase tracking-widest text-muted-foreground">Personal consultations</span>
             </span>
           </Link>
           <nav className="flex flex-wrap items-center gap-5 text-sm">
@@ -32,9 +32,9 @@ export function ConsultLayout({ children }: { children: ReactNode }) {
       <main>{children}</main>
       <footer className="mt-20 border-t border-border bg-primary text-primary-foreground">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm">
-          <span>© {new Date().getFullYear()} Streamspell — Spall Consultant</span>
+          <span>© {new Date().getFullYear()} Streamspell</span>
           <a href="mailto:streamspell@pm.me" className="inline-flex items-center gap-2 opacity-80 hover:opacity-100"><Mail className="h-4 w-4" /> streamspell@pm.me</a>
-          <Link to="/spall" className="opacity-80 hover:opacity-100">Inspector app →</Link>
+          <Link to="/spall" className="opacity-80 hover:opacity-100">Spall inspection app →</Link>
         </div>
       </footer>
     </div>

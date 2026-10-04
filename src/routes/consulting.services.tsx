@@ -3,15 +3,26 @@ import { ConsultLayout, Hero } from "@/components/consult/ConsultLayout";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/consulting/services")({
-  head: () => seo("Consulting Services | Streamspell", "Contact Streamspell to discuss the scope of a spall consulting enquiry."),
+  head: () => seo("Consultation Services", "Ask Streamspell about spells, palm reading and future readings."),
   component: () => (
     <ConsultLayout>
-      <Hero eyebrow="Services" title="Tell us what your project needs">Service details are confirmed for each enquiry rather than assumed from a standard package.</Hero>
-      <section className="mx-auto max-w-3xl px-5 py-14">
-        <h2 className="font-display text-2xl font-bold">Start with your concern</h2>
-        <p className="mt-3 text-muted-foreground">Describe the structure, its location and what you have noticed. We will discuss whether we can help and agree on any proposed work before proceeding.</p>
+      <Hero eyebrow="Services" title="Spells, palm & future readings">Tell us which kind of consultation you are interested in and what you would like to explore.</Hero>
+      <section className="mx-auto max-w-6xl px-5 py-14">
+        <div className="grid gap-8 md:grid-cols-3">
+          {[
+            ["Spells", "Ask about a spell and share the intention you have in mind."],
+            ["Palm reading", "Ask about a palm reading and what you hope to reflect on."],
+            ["Future reading", "Ask about a future reading and the question you would like to bring."],
+          ].map(([title, detail]) => (
+            <div key={title} className="border-t-2 border-accent pt-5">
+              <h2 className="font-display text-2xl font-bold">{title}</h2>
+              <p className="mt-3 text-muted-foreground">{detail}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-10 max-w-2xl text-sm text-muted-foreground">These services are for personal reflection and belief. No outcome or prediction is guaranteed, and they do not replace professional advice.</p>
       </section>
-      <div className="text-center"><Link to="/consulting/request" className="rounded-md bg-accent px-5 py-3 font-semibold text-accent-foreground">Request a consultation</Link></div>
+      <div className="text-center"><Link to="/consulting/request" className="rounded-md bg-accent px-5 py-3 font-semibold text-accent-foreground">Ask about a consultation</Link></div>
     </ConsultLayout>
   ),
 });

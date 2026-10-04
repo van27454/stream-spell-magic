@@ -53,17 +53,3 @@ export function Hero({ eyebrow, title, children }: { eyebrow: string; title: str
   );
 }
 
-export const CONSULT_SERVICES = [
-  { title: "Condition surveys", desc: "Visual inspection, hammer sounding and mapping of spalling, delamination and cracking across slabs, beams, columns and façades." },
-  { title: "Cause investigation", desc: "Cover-meter surveys, carbonation depth and chloride sampling to identify why concrete is deteriorating." },
-  { title: "Defect register & reporting", desc: "A photographed, located and severity-rated defect register with a clear written report for owners and engineers." },
-  { title: "Repair strategy", desc: "Prioritised repair options — patch repair, corrosion protection, waterproofing — with timeframes and budget ranges." },
-  { title: "Safety make-safe advice", desc: "Rapid assessment where loose concrete poses a risk to people, with immediate action recommendations." },
-  { title: "Monitoring programmes", desc: "Repeat inspections that track defects over time so you can plan maintenance instead of reacting to it." },
-];
-
-export const PLANS = [
-  { name: "Site Assessment", price: "From $950", desc: "A single-visit visual survey for one structure or area.", perks: ["Up to 1 day on site", "Photo defect register", "Summary report within 5 working days"] },
-  { name: "Full Investigation", price: "From $3,800", desc: "Survey plus testing to establish causes and repair options.", perks: ["Condition survey", "Cover, carbonation & chloride testing", "Detailed report with repair strategy", "Review meeting"], featured: true },
-  { name: "Ongoing Monitoring", price: "Custom", desc: "Scheduled re-inspections for portfolios and critical assets.", perks: ["Agreed inspection schedule", "Tracked defect history", "Annual condition summary", "Priority response"] },
-];

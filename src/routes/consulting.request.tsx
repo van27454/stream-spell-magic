@@ -2,13 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
-import { ConsultLayout, Hero, PLANS } from "@/components/consult/ConsultLayout";
+import { ConsultLayout, Hero } from "@/components/consult/ConsultLayout";
 import { STRUCTURES } from "@/lib/store";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/consulting/request")({
   validateSearch: (s: Record<string, unknown>): { plan?: string } => (typeof s["plan"] === "string" ? { plan: s["plan"] } : {}),
-  head: () => seo("Request a Consultation", "Tell us about your concrete structure and we'll reply within one working day."),
+  head: () => seo("Request Consultation | Streamspell", "Tell Streamspell about your structure and consulting enquiry."),
   component: Request,
 });
 
@@ -44,7 +44,7 @@ function Request() {
 
   return (
     <ConsultLayout>
-      <Hero eyebrow="Request consultation" title="Tell us about your structure">We reply within one working day.</Hero>
+      <Hero eyebrow="Request consultation" title="Tell us about your structure">Describe your concern so we can discuss the right scope with you.</Hero>
       <form onSubmit={submit} noValidate className="mx-auto mt-10 max-w-2xl space-y-5 rounded-lg border border-border bg-card p-8">
         <div className="grid gap-5 sm:grid-cols-2">
           <label className="text-sm font-medium">Name<input className={inputCls} value={f.name} onChange={set("name")} /><E k="name" /></label>
@@ -52,7 +52,7 @@ function Request() {
           <label className="text-sm font-medium">Company <span className="text-muted-foreground">(optional)</span><input className={inputCls} value={f.company} onChange={set("company")} /></label>
           <label className="text-sm font-medium">Structure type<select className={inputCls} value={f.structure} onChange={set("structure")}><option value="">Choose…</option>{STRUCTURES.map((s) => <option key={s}>{s}</option>)}</select><E k="structure" /></label>
         </div>
-        <label className="block text-sm font-medium">Engagement<select className={inputCls} value={f.plan} onChange={set("plan")}><option value="">Not sure yet</option>{PLANS.map((p) => <option key={p.name}>{p.name}</option>)}</select></label>
+        <label className="block text-sm font-medium">What would you like to discuss? <span className="text-muted-foreground">(optional)</span><input className={inputCls} value={f.plan} onChange={set("plan")} placeholder="Your preferred scope, if known" /></label>
         <label className="block text-sm font-medium">Location<input className={inputCls} value={f.location} onChange={set("location")} /><E k="location" /></label>
         <label className="block text-sm font-medium">What have you noticed?<textarea rows={5} className={inputCls} value={f.message} onChange={set("message")} /><E k="message" /></label>
         <button className="w-full rounded-md bg-accent px-5 py-3 font-semibold text-accent-foreground">Send request</button>

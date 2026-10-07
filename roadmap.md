@@ -10,5 +10,6 @@
 ## Spall consulting site (/consulting)
 - [x] Home, Services, Process, Case Studies, Pricing, Request Consultation form
 - [x] Replace provisional spall copy with the confirmed spiritual services: spells, palm reading and future readings
-- [ ] Publish prices and case studies — waiting on currency, unit, inclusions and verified client stories
+- [x] Publish confirmed pricing: €50 for one selected spell, palm reading or future reading consultation
+- [ ] Publish case studies — waiting on verified client stories
 - [ ] Book/Contact/Request forms send straight to inbox — waiting on email domain setup

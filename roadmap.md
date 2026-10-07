@@ -9,5 +9,6 @@
 - [ ] Accounts/roles + cloud DB, photo storage + AI indicators, Spall AI, map view
 ## Spall consulting site (/consulting)
 - [x] Home, Services, Process, Case Studies, Pricing, Request Consultation form
-- [ ] Replace provisional consulting copy with confirmed services, pricing currency/unit/inclusions, and verified case studies — waiting on owner details
+- [x] Replace provisional spall copy with the confirmed spiritual services: spells, palm reading and future readings
+- [ ] Publish prices and case studies — waiting on currency, unit, inclusions and verified client stories
 - [ ] Book/Contact/Request forms send straight to inbox — waiting on email domain setup

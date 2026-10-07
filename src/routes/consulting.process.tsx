@@ -4,12 +4,12 @@ import { seo } from "@/lib/seo";
 
 const STEPS = [
   ["Send an enquiry", "Choose spells, palm reading or future reading, and tell us what you would like to explore."],
-  ["Discuss the details", "Ask about availability, the format, the price and what is included."],
-  ["Decide whether to proceed", "Confirm the details together before arranging a consultation. No result is guaranteed."],
+  ["Confirm the details", "Each selected consultation is €50. The format and timing are agreed with you before booking."],
+  ["Decide whether to proceed", "Once the service details are clear, decide whether to arrange your consultation. No result is guaranteed."],
 ];
 
 export const Route = createFileRoute("/consulting/process")({
-  head: () => seo("Consultation Process", "How to enquire about a Streamspell spell, palm reading or future reading."),
+  head: () => seo("Consultation Process", "How to enquire about and arrange a €50 Streamspell spell, palm reading or future reading consultation."),
   component: () => (
     <ConsultLayout>
       <Hero eyebrow="Process" title="Start with a conversation" />

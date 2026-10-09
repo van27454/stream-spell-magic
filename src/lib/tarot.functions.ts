@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { READING_COST } from "@/lib/oracle-ai.functions";
+import type { Json } from "@/integrations/supabase/types";
 
 export interface TarotCard {
   numeral: string;
@@ -79,7 +80,7 @@ export const askTarot = createServerFn({ method: "POST" })
       const text = (await result.text).trim();
       if (!text) { await refund(); return { ok: false as const, error: "The cards fell silent. Please draw again." }; }
       try {
-        const { error } = await supabaseAdmin.from("oracle_readings").insert({ user_id: context.userId, question: data.question, sign: data.sign ?? null, reading: text, kind: "tarot", cards });
+        const { error } = await supabaseAdmin.from("oracle_readings").insert({ user_id: context.userId, question: data.question, sign: data.sign ?? null, reading: text, kind: "tarot", cards: cards as unknown as Json });
         if (error) console.error("save reading failed", error.message);
       } catch (e) { console.error("save reading failed", e); }
       return { ok: true as const, text, cards, coins: left as number };

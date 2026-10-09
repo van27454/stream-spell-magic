@@ -15,6 +15,13 @@
       "when": 1790954653499,
       "tag": "0001_accounts_wallet_readings",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791569469080,
+      "tag": "0002_oracle_readings_tarot_columns",
+      "breakpoints": true
     }
   ]
 }

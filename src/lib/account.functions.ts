@@ -8,7 +8,7 @@ export const getMyAccount = createServerFn({ method: "GET" })
     const sb = context.supabase;
     const [p, r, t] = await Promise.all([
       sb.from("profiles").select("display_name, sign, coins").eq("id", context.userId).maybeSingle(),
-      sb.from("oracle_readings").select("id, question, sign, reading, created_at").eq("user_id", context.userId).order("created_at", { ascending: false }).limit(200),
+      sb.from("oracle_readings").select("id, question, sign, reading, kind, created_at").eq("user_id", context.userId).order("created_at", { ascending: false }).limit(200),
       sb.from("coin_transactions").select("id, amount, reason, created_at").eq("user_id", context.userId).order("created_at", { ascending: false }).limit(50),
     ]);
     if (p.error || r.error || t.error) throw new Error("Could not load your account");

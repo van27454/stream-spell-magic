@@ -40,24 +40,30 @@ export type Database = {
       }
       oracle_readings: {
         Row: {
+          cards: Json | null
           created_at: string
           id: string
+          kind: string
           question: string
           reading: string
           sign: string | null
           user_id: string | null
         }
         Insert: {
+          cards?: Json | null
           created_at?: string
           id?: string
+          kind?: string
           question: string
           reading: string
           sign?: string | null
           user_id?: string | null
         }
         Update: {
+          cards?: Json | null
           created_at?: string
           id?: string
+          kind?: string
           question?: string
           reading?: string
           sign?: string | null

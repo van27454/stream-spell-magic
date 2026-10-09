@@ -216,7 +216,15 @@
 .animate-pagein { animation: pageIn 0.7s cubic-bezier(.2,.8,.2,1) both; }
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
+/* Tarot card flip (mystic site) */
+.mystic .tarot-scene { perspective: 1000px; }
+.mystic .tarot-flip { position: relative; height: 100%; width: 100%; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(.2,.8,.2,1); }
+.mystic .tarot-flip.revealed { transform: rotateY(180deg); }
+.mystic .tarot-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 0.75rem; box-shadow: 0 12px 30px -18px oklch(0 0 0 / 0.9); }
+.mystic .tarot-back { display: flex; align-items: center; justify-content: center; border: 1px solid oklch(0.77 0.14 88 / 0.35); background: linear-gradient(160deg, oklch(0.17 0.05 298), oklch(0.11 0.03 295)); }
+.mystic .tarot-front { transform: rotateY(180deg); border: 1px solid oklch(0.77 0.14 88 / 0.5); background: linear-gradient(165deg, oklch(0.2 0.05 298), oklch(0.12 0.03 295)); }
 @media (prefers-reduced-motion: reduce) {
   .animate-spin3d, .animate-spinY, .animate-flicker, .animate-floaty, .animate-glowpulse, .animate-moonphase, .animate-pagein { animation: none; }
   .reveal { opacity: 1; transform: none; }
+  .mystic .tarot-flip { transition: none; }
 }

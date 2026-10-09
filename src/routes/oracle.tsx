@@ -5,7 +5,7 @@ import { seo } from "@/lib/seo";
 import { AskOracle } from "@/components/mystic/AskOracle";
 
 export const Route = createFileRoute("/oracle")({
-  head: () => seo("Oracle Forecasts — Monthly Readings by Sign", "Monthly oracle readings and mystical symbolism for every zodiac sign, written for reflection and personal transformation."),
+  head: () => seo("Oracle & Tarot Card Readings", "Ask the oracle a question or draw three tarot cards — past, present and the path ahead — with readings written for reflection and personal transformation."),
   component: Oracle,
 });
 

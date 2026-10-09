@@ -82,7 +82,7 @@ function Account() {
               {data.readings.length === 0 && <p className="text-muted-foreground">No readings yet. <Link to="/oracle" className="text-gold underline">Ask your first question</Link>.</p>}
               {data.readings.map((r) => (
                 <button key={r.id} onClick={() => setOpen(open === r.id ? null : r.id)} className="glass block w-full p-5 text-left">
-                  <div className="text-xs text-muted-foreground">{new Date(r.created_at).toLocaleString()}{r.sign ? ` · ${r.sign}` : ""}</div>
+                  <div className="text-xs text-muted-foreground">{new Date(r.created_at).toLocaleString()}{r.sign ? ` · ${r.sign}` : ""}{r.kind === "tarot" ? " · Tarot" : ""}</div>
                   <div className="mt-1 font-display text-xl">{r.question}</div>
                   {open === r.id && <p className="mt-3 whitespace-pre-line leading-relaxed text-foreground/90">{r.reading}</p>}
                 </button>

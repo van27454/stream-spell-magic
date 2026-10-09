@@ -8,40 +8,67 @@ export interface TarotCard {
   numeral: string;
   name: string;
   glyph: string;
+  keywords: string;
   position: string;
   orientation: "upright" | "reversed";
 }
 
-const MAJOR_ARCANA: Omit<TarotCard, "position" | "orientation">[] = [
-  { name: "The Fool", numeral: "0", glyph: "✶" },
-  { name: "The Magician", numeral: "I", glyph: "☿" },
-  { name: "The High Priestess", numeral: "II", glyph: "☽" },
-  { name: "The Empress", numeral: "III", glyph: "♀" },
-  { name: "The Emperor", numeral: "IV", glyph: "♂" },
-  { name: "The Hierophant", numeral: "V", glyph: "♉" },
-  { name: "The Lovers", numeral: "VI", glyph: "♊" },
-  { name: "The Chariot", numeral: "VII", glyph: "♋" },
-  { name: "Strength", numeral: "VIII", glyph: "♌" },
-  { name: "The Hermit", numeral: "IX", glyph: "♍" },
-  { name: "Wheel of Fortune", numeral: "X", glyph: "♃" },
-  { name: "Justice", numeral: "XI", glyph: "♎" },
-  { name: "The Hanged Man", numeral: "XII", glyph: "♓" },
-  { name: "Death", numeral: "XIII", glyph: "♏" },
-  { name: "Temperance", numeral: "XIV", glyph: "♐" },
-  { name: "The Devil", numeral: "XV", glyph: "♑" },
-  { name: "The Tower", numeral: "XVI", glyph: "⚡" },
-  { name: "The Star", numeral: "XVII", glyph: "★" },
-  { name: "The Moon", numeral: "XVIII", glyph: "☾" },
-  { name: "The Sun", numeral: "XIX", glyph: "☉" },
-  { name: "Judgement", numeral: "XX", glyph: "♇" },
-  { name: "The World", numeral: "XXI", glyph: "✵" },
-];
+export type SpreadId = "one" | "three" | "five";
 
-const POSITIONS = ["Past", "Present", "The path ahead"] as const;
+export const SPREADS: Record<SpreadId, { label: string; positions: string[]; blurb: string }> = {
+  one: {
+    label: "Single card",
+    blurb: "One card for daily guidance — a quiet focus for the day ahead.",
+    positions: ["Your guidance"],
+  },
+  three: {
+    label: "Past · Present · Path",
+    blurb: "Three cards — where you have been, where you stand, and the path ahead.",
+    positions: ["Past", "Present", "The path ahead"],
+  },
+  five: {
+    label: "Crossroads",
+    blurb: "Five cards for a deeper look — situation, challenge, advice, hidden influence and where it leads.",
+    positions: ["The situation", "The challenge", "The advice", "The hidden influence", "Where it leads"],
+  },
+};
+
+const MAJOR_ARCANA: Omit<TarotCard, "position" | "orientation">[] = [
+  { name: "The Fool", numeral: "0", glyph: "✶", keywords: "Beginnings, trust, leap" },
+  { name: "The Magician", numeral: "I", glyph: "☿", keywords: "Will, skill, action" },
+  { name: "The High Priestess", numeral: "II", glyph: "☽", keywords: "Intuition, mystery, stillness" },
+  { name: "The Empress", numeral: "III", glyph: "♀", keywords: "Nurture, abundance, creativity" },
+  { name: "The Emperor", numeral: "IV", glyph: "♂", keywords: "Structure, authority, stability" },
+  { name: "The Hierophant", numeral: "V", glyph: "♉", keywords: "Tradition, guidance, belonging" },
+  { name: "The Lovers", numeral: "VI", glyph: "♊", keywords: "Union, choice, harmony" },
+  { name: "The Chariot", numeral: "VII", glyph: "♋", keywords: "Drive, focus, victory" },
+  { name: "Strength", numeral: "VIII", glyph: "♌", keywords: "Courage, patience, gentle power" },
+  { name: "The Hermit", numeral: "IX", glyph: "♍", keywords: "Solitude, search, inner light" },
+  { name: "Wheel of Fortune", numeral: "X", glyph: "♃", keywords: "Cycles, change, turning point" },
+  { name: "Justice", numeral: "XI", glyph: "♎", keywords: "Truth, balance, accountability" },
+  { name: "The Hanged Man", numeral: "XII", glyph: "♓", keywords: "Pause, surrender, new perspective" },
+  { name: "Death", numeral: "XIII", glyph: "♏", keywords: "Ending, release, transformation" },
+  { name: "Temperance", numeral: "XIV", glyph: "♐", keywords: "Moderation, alchemy, flow" },
+  { name: "The Devil", numeral: "XV", glyph: "♑", keywords: "Attachment, shadow, temptation" },
+  { name: "The Tower", numeral: "XVI", glyph: "⚡", keywords: "Upheaval, revelation, collapse" },
+  { name: "The Star", numeral: "XVII", glyph: "★", keywords: "Hope, renewal, inspiration" },
+  { name: "The Moon", numeral: "XVIII", glyph: "☾", keywords: "Dreams, uncertainty, the unseen" },
+  { name: "The Sun", numeral: "XIX", glyph: "☉", keywords: "Joy, clarity, vitality" },
+  { name: "Judgement", numeral: "XX", glyph: "♇", keywords: "Awakening, reckoning, calling" },
+  { name: "The World", numeral: "XXI", glyph: "✵", keywords: "Completion, wholeness, arrival" },
+];
 
 export const askTarot = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .validator((d) => z.object({ question: z.string().trim().min(5).max(500), sign: z.string().max(20).optional() }).parse(d))
+  .validator((d) =>
+    z
+      .object({
+        question: z.string().trim().min(5).max(500),
+        sign: z.string().max(20).optional(),
+        spread: z.enum(["one", "three", "five"]).default("three"),
+      })
+      .parse(d),
+  )
   .handler(async ({ data, context }) => {
     const apiKey = process.env["LOVABLE_API_KEY"];
     if (!apiKey) return { ok: false as const, error: "The oracle is resting right now. Please try again later." };
@@ -58,23 +85,23 @@ export const askTarot = createServerFn({ method: "POST" })
     if ((left as number) < 0) return { ok: false as const, error: "You are out of coins. Top up your wallet to ask again.", noCoins: true as const };
     const refund = () => supabaseAdmin.rpc("add_coins", { _user_id: context.userId, _amount: READING_COST, _reason: "Refund: card reading failed" });
 
+    const spread = SPREADS[data.spread];
     const picked: number[] = [];
-    while (picked.length < POSITIONS.length) {
+    while (picked.length < spread.positions.length) {
       const i = Math.floor(Math.random() * MAJOR_ARCANA.length);
       if (!picked.includes(i)) picked.push(i);
     }
     const cards: TarotCard[] = picked.map((i, idx) => ({
       ...MAJOR_ARCANA[i]!,
-      position: POSITIONS[idx]!,
+      position: spread.positions[idx]!,
       orientation: Math.random() < 0.35 ? ("reversed" as const) : ("upright" as const),
     }));
 
     try {
       const result = streamText({
         model: provider.responses("openai/gpt-6-astra"),
-        system:
-          "You are the Streamspell tarot reader: a warm, poetic guide offering symbolic reflection. Write a personal three-card reading of 170-240 words in 3 short paragraphs — one paragraph per card, in the order given — weaving each card's traditional symbolism with the seeker's question. A reversed card points to blocked, inner or delayed aspects of the card's theme. End with one gentle reflective question. Never predict certain outcomes, never give medical, legal, financial or betting advice, never claim supernatural certainty. If the question involves self-harm, abuse or emergencies, kindly encourage contacting a qualified professional or emergency services instead. Plain text only, no headings.",
-        prompt: `${data.sign ? `Sign: ${data.sign}\n` : ""}Question: ${data.question}\nCards drawn: ${cards.map((c) => `${c.position}: ${c.name} (${c.orientation})`).join("; ")}`,
+        system: `You are the Streamspell tarot reader: a warm, poetic guide offering symbolic reflection. Write a personal ${cards.length}-card reading of ${cards.length === 1 ? "90-140" : cards.length === 3 ? "170-240" : "240-320"} words in ${cards.length} short paragraph${cards.length > 1 ? "s" : ""} — one paragraph per card, in the order given — weaving each card's traditional symbolism with the seeker's question. A reversed card points to blocked, inner or delayed aspects of the card's theme. End with one gentle reflective question. Never predict certain outcomes, never give medical, legal, financial or betting advice, never claim supernatural certainty. If the question involves self-harm, abuse or emergencies, kindly encourage contacting a qualified professional or emergency services instead. Plain text only, no headings.`,
+        prompt: `${data.sign ? `Sign: ${data.sign}\n` : ""}Question: ${data.question}\nSpread: ${spread.label}\nCards drawn: ${cards.map((c) => `${c.position}: ${c.name} (${c.orientation})`).join("; ")}`,
         providerOptions: { openai: { store: false, forceReasoning: true, reasoningEffort: "low", reasoningSummary: "auto", include: ["reasoning.encrypted_content"] } },
       });
       const text = (await result.text).trim();
@@ -83,7 +110,7 @@ export const askTarot = createServerFn({ method: "POST" })
         const { error } = await supabaseAdmin.from("oracle_readings").insert({ user_id: context.userId, question: data.question, sign: data.sign ?? null, reading: text, kind: "tarot", cards: cards as unknown as Json });
         if (error) console.error("save reading failed", error.message);
       } catch (e) { console.error("save reading failed", e); }
-      return { ok: true as const, text, cards, coins: left as number };
+      return { ok: true as const, text, cards, spread: data.spread, coins: left as number };
     } catch (e) {
       await refund();
       const status = (e as { statusCode?: number }).statusCode;

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { getMyAccount, updateMyProfile } from "@/lib/account.functions";
+import type { TarotCard } from "@/lib/tarot.functions";
 import { SiteLayout, PageHero } from "@/components/mystic/SiteLayout";
 import { FORECASTS } from "@/lib/mystic-content";
 

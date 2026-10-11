@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout, PageHero, Reveal } from "@/components/mystic/SiteLayout";
 import { POSTS } from "@/lib/mystic-content";
 import { seo } from "@/lib/seo";
@@ -16,8 +16,9 @@ function Blog() {
         {POSTS.map((p, i) => (
           <Reveal key={p.slug} delay={(i % 2) * 100} className="glass glass-hover p-8">
             <div className="flex gap-3 text-xs uppercase tracking-[0.2em] text-muted-foreground"><span className="text-gold">{p.tag}</span><span>{p.read}</span></div>
-            <h2 className="mt-3 text-3xl leading-tight">{p.title}</h2>
+            <h2 className="mt-3 text-3xl leading-tight"><Link to="/blog/$slug" params={{ slug: p.slug }} className="hover:text-gold">{p.title}</Link></h2>
             <p className="mt-3 text-sm text-muted-foreground">{p.excerpt}</p>
+            <Link to="/blog/$slug" params={{ slug: p.slug }} className="mt-4 inline-block text-sm text-gold">Read the essay →</Link>
           </Reveal>
         ))}
       </div>

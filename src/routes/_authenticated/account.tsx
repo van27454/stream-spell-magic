@@ -84,6 +84,15 @@ function Account() {
                 <button key={r.id} onClick={() => setOpen(open === r.id ? null : r.id)} className="glass block w-full p-5 text-left">
                   <div className="text-xs text-muted-foreground">{new Date(r.created_at).toLocaleString()}{r.sign ? ` · ${r.sign}` : ""}{r.kind === "tarot" ? " · Tarot" : ""}</div>
                   <div className="mt-1 font-display text-xl">{r.question}</div>
+                  {open === r.id && Array.isArray(r.cards) && (r.cards as TarotCard[]).length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {(r.cards as TarotCard[]).map((c, i) => (
+                        <span key={i} className="rounded-full border border-gold/40 bg-gold/5 px-3 py-1 text-xs text-gold-soft">
+                          {c.glyph} {c.position}: {c.name}{c.orientation === "reversed" ? " (reversed)" : ""}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   {open === r.id && <p className="mt-3 whitespace-pre-line leading-relaxed text-foreground/90">{r.reading}</p>}
                 </button>
               ))}

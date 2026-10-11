@@ -85,7 +85,7 @@ export function AskOracle() {
                 </button>
               ))}
             </div>
-            <p className="text-sm text-muted-foreground">{SPREADS[spread].blurb}</p>
+            <p className="text-sm text-muted-foreground">{SPREADS[spread].blurb} Drawn from the full 78-card deck — Major and Minor Arcana.</p>
           </div>
         )}
         {signedIn === false && (

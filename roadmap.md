@@ -4,7 +4,8 @@
 - [ ] Accounts, member sanctuary data, practitioner dashboard + roles — needs Lovable Cloud go-ahead
 - [ ] Payments for sessions/membership — needs provider choice
 - [ ] Crypto coin-pack checkout and verified wallet credits — waiting on provider, packs/prices, currencies/networks and payment credentials
-- [ ] Journal article pages
+- [x] Journal article pages
+- [x] Tarot: full 78-card deck (Major + Minor Arcana)
 ## Spall inspection app (/spall)
 - [x] Dashboard, projects, wizard, defects, photos, reports, standards, settings (local data)
 - [ ] Accounts/roles + cloud DB, photo storage + AI indicators, Spall AI, map view

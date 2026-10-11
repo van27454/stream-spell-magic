@@ -223,6 +223,7 @@
 .mystic .tarot-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 0.75rem; box-shadow: 0 12px 30px -18px oklch(0 0 0 / 0.9); }
 .mystic .tarot-back { display: flex; align-items: center; justify-content: center; border: 1px solid oklch(0.77 0.14 88 / 0.35); background: linear-gradient(160deg, oklch(0.17 0.05 298), oklch(0.11 0.03 295)); }
 .mystic .tarot-front { transform: rotateY(180deg); border: 1px solid oklch(0.77 0.14 88 / 0.5); background: linear-gradient(165deg, oklch(0.2 0.05 298), oklch(0.12 0.03 295)); }
+.mystic .tarot-front.tarot-reversed { transform: rotateY(180deg) rotateZ(180deg); }
 @media (prefers-reduced-motion: reduce) {
   .animate-spin3d, .animate-spinY, .animate-flicker, .animate-floaty, .animate-glowpulse, .animate-moonphase, .animate-pagein { animation: none; }
   .reveal { opacity: 1; transform: none; }

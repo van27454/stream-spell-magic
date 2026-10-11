@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
 import { askOracle } from "@/lib/oracle-ai.functions";
-import { askTarot, type TarotCard } from "@/lib/tarot.functions";
+import { askTarot, SPREADS, type SpreadId, type TarotCard } from "@/lib/tarot.functions";
 import { FORECASTS } from "@/lib/mystic-content";
 
 type Mode = "oracle" | "tarot";
@@ -12,6 +12,7 @@ export function AskOracle() {
   const ask = useServerFn(askOracle);
   const draw = useServerFn(askTarot);
   const [mode, setMode] = useState<Mode>("oracle");
+  const [spread, setSpread] = useState<SpreadId>("three");
   const [q, setQ] = useState("");
   const [sign, setSign] = useState("");
   const [busy, setBusy] = useState(false);
@@ -46,7 +47,7 @@ export function AskOracle() {
     setBusy(true); setError(""); setReading(""); setCards(null); setRevealed(false);
     try {
       if (mode === "tarot") {
-        const r = await draw({ data: { question: q, sign: sign || undefined } });
+        const r = await draw({ data: { question: q, sign: sign || undefined, spread } });
         if (r.ok) {
           setCards(r.cards); setReading(r.text); setCoins(r.coins);
           setTimeout(() => setRevealed(true), 450);
@@ -75,7 +76,17 @@ export function AskOracle() {
           </button>
         </div>
         {mode === "tarot" && (
-          <p className="text-sm text-muted-foreground">Ask your question, then draw three cards — past, present and the path ahead. Each card is interpreted for you.</p>
+          <div className="space-y-2">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Card spread">
+              {(Object.keys(SPREADS) as SpreadId[]).map((id) => (
+                <button key={id} type="button" onClick={() => setSpread(id)} aria-pressed={spread === id}
+                  className={spread === id ? "rounded-full border border-gold bg-gold/10 px-3.5 py-1 text-xs font-semibold text-gold-soft" : "rounded-full border border-border px-3.5 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground"}>
+                  {SPREADS[id].label}
+                </button>
+              ))}
+            </div>
+            <p className="text-sm text-muted-foreground">{SPREADS[spread].blurb}</p>
+          </div>
         )}
         {signedIn === false && (
           <p className="text-sm text-muted-foreground"><Link to="/auth" className="text-gold underline">Sign in or create a free account</Link> to ask. New accounts get 3 free coins; each reading costs 1 coin.</p>
@@ -90,32 +101,31 @@ export function AskOracle() {
             {FORECASTS.map((f) => <option key={f.sign}>{f.sign}</option>)}
           </select>
           <button disabled={busy || !signedIn || coins === 0} className="btn-gold flex-1 disabled:opacity-60">
-            {busy ? (mode === "tarot" ? "Shuffling the deck…" : "The cards are turning…") : mode === "tarot" ? "Draw three cards" : "Reveal my reading"}
+            {busy ? (mode === "tarot" ? "Shuffling the deck…" : "The cards are turning…") : mode === "tarot" ? `Draw ${SPREADS[spread].positions.length === 1 ? "a card" : `${SPREADS[spread].positions.length} cards`}` : "Reveal my reading"}
           </button>
         </div>
         {error && <p className="text-sm text-destructive">{error}</p>}
         {cards && (
-          <div className="flex justify-center gap-3 pt-2 sm:gap-5">
+          <div className="flex flex-wrap justify-center gap-3 pt-2 sm:gap-5">
             {cards.map((c, i) => (
-              <div key={i} className="tarot-scene h-44 w-[7.2rem] sm:h-52 sm:w-32">
-                <div className={`tarot-flip ${revealed ? "revealed" : ""}`} style={{ transitionDelay: `${i * 280}ms` }}>
-                  <div className="tarot-face tarot-back" aria-hidden>
-                    <span className="text-3xl text-gold/70">✶</span>
-                  </div>
-                  <div className="tarot-face tarot-front flex flex-col items-center justify-between p-3 text-center">
-                    <span className="text-[10px] tracking-[0.25em] text-muted-foreground">{c.numeral}</span>
-                    <span className="text-4xl text-gold">{c.glyph}</span>
-                    <span className="serif text-sm leading-tight">{c.name}</span>
-                    <span className="text-[10px] uppercase tracking-widest text-muted-foreground">{c.orientation === "reversed" ? "Reversed" : "Upright"}</span>
+              <div key={i} className="flex flex-col items-center gap-1.5">
+                <div className="tarot-scene h-44 w-[7.2rem] sm:h-52 sm:w-32">
+                  <div className={`tarot-flip ${revealed ? "revealed" : ""}`} style={{ transitionDelay: `${i * 280}ms` }}>
+                    <div className="tarot-face tarot-back" aria-hidden>
+                      <span className="text-3xl text-gold/70">✶</span>
+                    </div>
+                    <div className={`tarot-face tarot-front flex flex-col items-center justify-between p-3 text-center ${c.orientation === "reversed" ? "tarot-reversed" : ""}`}>
+                      <span className="text-[10px] tracking-[0.25em] text-muted-foreground">{c.numeral}</span>
+                      <span className="text-4xl text-gold">{c.glyph}</span>
+                      <span className="serif text-sm leading-tight">{c.name}</span>
+                      <span className="text-[10px] uppercase tracking-widest text-muted-foreground">{c.orientation === "reversed" ? "Reversed" : "Upright"}</span>
+                    </div>
                   </div>
                 </div>
+                <span className="w-24 text-center text-xs font-medium text-foreground/80 sm:w-28">{c.position}</span>
+                <span className="w-24 text-center text-[10px] leading-snug text-muted-foreground sm:w-28">{c.keywords}</span>
               </div>
             ))}
-          </div>
-        )}
-        {cards && (
-          <div className="flex justify-center gap-3 text-center text-xs text-muted-foreground sm:gap-5">
-            {cards.map((c, i) => <span key={i} className="w-24 sm:w-28">{c.position}</span>)}
           </div>
         )}
         {reading && <div className="animate-pagein whitespace-pre-line border-t border-border/60 pt-5 leading-relaxed text-foreground/90">{reading}</div>}

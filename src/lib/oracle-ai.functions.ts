@@ -1,12 +1,16 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { SIGN_DETAILS, moonPhase } from "@/lib/zodiac";
+
+export const ORACLE_FOCUS = { general: "Overall guidance", love: "Love & relationships", work: "Work & purpose", growth: "Inner growth", decision: "A decision" } as const;
+export type OracleFocus = keyof typeof ORACLE_FOCUS;
 
 export const READING_COST = 1;
 
 export const askOracle = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .validator((d) => z.object({ question: z.string().trim().min(5).max(500), sign: z.string().max(20).optional() }).parse(d))
+  .validator((d) => z.object({ question: z.string().trim().min(5).max(500), sign: z.string().max(20).optional(), focus: z.enum(["general", "love", "work", "growth", "decision"]).default("general") }).parse(d))
   .handler(async ({ data, context }) => {
     const apiKey = process.env["LOVABLE_API_KEY"];
     if (!apiKey) return { ok: false as const, error: "The oracle is resting right now. Please try again later." };
@@ -26,8 +30,8 @@ export const askOracle = createServerFn({ method: "POST" })
       const result = streamText({
         model: provider.responses("openai/gpt-6-astra"),
         system:
-          "You are the Streamspell oracle: a warm, poetic guide offering symbolic reflection. Write a personal reading of 150-220 words in 3 short paragraphs, drawing on tarot, moon and star symbolism. End with one gentle reflective question. Never predict certain outcomes, never give medical, legal, financial or betting advice, never claim supernatural certainty. If the question involves self-harm, abuse or emergencies, kindly encourage contacting a qualified professional or emergency services instead. Plain text only, no headings.",
-        prompt: `${data.sign ? `Sign: ${data.sign}\n` : ""}Question: ${data.question}`,
+          "You are the Streamspell oracle: a warm, poetic guide offering symbolic reflection. Write a personal reading of 180-250 words in 3 short paragraphs that speak directly to the seeker's exact question and chosen focus, drawing on tarot, moon and star symbolism. Weave in the current moon phase and, if a sign is given, its element, ruling planet, gifts and growth edge — naturally, not as a list. Paragraph 1: what the question reveals. Paragraph 2: the symbolic guidance. Paragraph 3: one small, practical step for the coming days. Then on its own line write 'Affirmation:' followed by one short first-person affirmation, and on a final line one gentle reflective question. Never predict certain outcomes, never give medical, legal, financial or betting advice, never claim supernatural certainty. If the question involves self-harm, abuse or emergencies, kindly encourage contacting a qualified professional or emergency services instead. Plain text only, no headings.",
+        prompt: (() => { const d = SIGN_DETAILS.find((x) => x.sign === data.sign); const m = moonPhase(); return `${d ? `Sign: ${d.sign} (${d.element}, ${d.modality}, ruled by ${d.ruler}; gifts: ${d.gifts}; growth: ${d.growth})\n` : ""}Moon: ${m.name}\nFocus: ${ORACLE_FOCUS[data.focus]}\nQuestion: ${data.question}`; })(),
         providerOptions: { openai: { store: false, forceReasoning: true, reasoningEffort: "low", reasoningSummary: "auto", include: ["reasoning.encrypted_content"] } },
       });
       const text = (await result.text).trim();

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteLayout, PageHero, Reveal, MoonPhase } from "@/components/mystic/SiteLayout";
-import { FORECASTS } from "@/lib/mystic-content";
+import { SiteLayout, PageHero, MoonPhase } from "@/components/mystic/SiteLayout";
+import { ZodiacGuide } from "@/components/mystic/ZodiacGuide";
 import { seo } from "@/lib/seo";
 import { AskOracle } from "@/components/mystic/AskOracle";
 
@@ -19,14 +19,7 @@ function Oracle() {
       </PageHero>
       <AskOracle />
       <div className="h-16" />
-      <div className="mx-auto grid max-w-6xl gap-5 px-5 sm:grid-cols-2 lg:grid-cols-3">
-        {FORECASTS.map((f, i) => (
-          <Reveal key={f.sign} delay={(i % 3) * 90} className="glass glass-hover p-7">
-            <div className="flex items-center gap-3"><span className="text-3xl text-gold">{f.glyph}</span><h2 className="text-2xl">{f.sign}</h2></div>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
-          </Reveal>
-        ))}
-      </div>
+      <ZodiacGuide />
       <p className="mx-auto mt-10 max-w-2xl px-5 text-center text-xs text-muted-foreground">Forecasts are general and symbolic. Do not use predictions as a substitute for professional financial or betting advice.</p>
     </SiteLayout>
   );

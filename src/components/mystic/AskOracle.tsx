@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
-import { askOracle } from "@/lib/oracle-ai.functions";
+import { askOracle, ORACLE_FOCUS, type OracleFocus } from "@/lib/oracle-ai.functions";
+import { moonPhase } from "@/lib/zodiac";
 import { askTarot, SPREADS, type SpreadId, type TarotCard } from "@/lib/tarot.functions";
 import { FORECASTS } from "@/lib/mystic-content";
 
@@ -15,6 +16,9 @@ export function AskOracle() {
   const [spread, setSpread] = useState<SpreadId>("three");
   const [q, setQ] = useState("");
   const [sign, setSign] = useState("");
+  const [focus, setFocus] = useState<OracleFocus>("general");
+  const [moon, setMoon] = useState("");
+  useEffect(() => { setMoon(moonPhase().name); }, []);
   const [busy, setBusy] = useState(false);
   const [reading, setReading] = useState("");
   const [cards, setCards] = useState<TarotCard[] | null>(null);
@@ -53,7 +57,7 @@ export function AskOracle() {
           setTimeout(() => setRevealed(true), 450);
         } else setError(r.error);
       } else {
-        const r = await ask({ data: { question: q, sign: sign || undefined } });
+        const r = await ask({ data: { question: q, sign: sign || undefined, focus } });
         if (r.ok) { setReading(r.text); setCoins(r.coins); } else setError(r.error);
       }
     } catch { setError("Something went wrong. Please try again."); }
@@ -86,6 +90,19 @@ export function AskOracle() {
               ))}
             </div>
             <p className="text-sm text-muted-foreground">{SPREADS[spread].blurb} Drawn from the full 78-card deck — Major and Minor Arcana.</p>
+          </div>
+        )}
+        {mode === "oracle" && (
+          <div className="space-y-2">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Reading focus">
+              {(Object.keys(ORACLE_FOCUS) as OracleFocus[]).map((id) => (
+                <button key={id} type="button" onClick={() => setFocus(id)} aria-pressed={focus === id}
+                  className={focus === id ? "rounded-full border border-gold bg-gold/10 px-3.5 py-1 text-xs font-semibold text-gold-soft" : "rounded-full border border-border px-3.5 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground"}>
+                  {ORACLE_FOCUS[id]}
+                </button>
+              ))}
+            </div>
+            {moon && <p className="text-sm text-muted-foreground">Tonight's moon: <span className="text-gold-soft">{moon}</span> — woven into your reading, along with your sign.</p>}
           </div>
         )}
         {signedIn === false && (
@@ -128,7 +145,14 @@ export function AskOracle() {
             ))}
           </div>
         )}
-        {reading && <div className="animate-pagein whitespace-pre-line border-t border-border/60 pt-5 leading-relaxed text-foreground/90">{reading}</div>}
+        {reading && (
+          <div className="animate-pagein space-y-4 border-t border-border/60 pt-5 leading-relaxed text-foreground/90">
+            {reading.split(/\n+/).filter(Boolean).map((line, i) =>
+              line.startsWith("Affirmation:")
+                ? <p key={i} className="serif rounded-lg border border-gold/40 bg-gold/5 px-4 py-3 text-center text-lg text-gold-soft">{line.replace("Affirmation:", "").trim()}</p>
+                : <p key={i}>{line}</p>)}
+          </div>
+        )}
         <p className="text-xs text-muted-foreground">AI-powered reading for reflection only. No result is guaranteed and it does not replace professional advice.</p>
       </form>
     </section>

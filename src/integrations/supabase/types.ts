@@ -10,10 +10,115 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
+      coin_packs: {
+        Row: {
+          active: boolean
+          coins: number
+          created_at: string
+          currency: string
+          id: string
+          name: string
+          price: number
+          sort: number
+        }
+        Insert: {
+          active?: boolean
+          coins: number
+          created_at?: string
+          currency?: string
+          id?: string
+          name: string
+          price: number
+          sort?: number
+        }
+        Update: {
+          active?: boolean
+          coins?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          name?: string
+          price?: number
+          sort?: number
+        }
+        Relationships: []
+      }
+      coin_purchases: {
+        Row: {
+          address: string
+          asset: string
+          coins: number
+          created_at: string
+          currency: string
+          id: string
+          network: string
+          note: string | null
+          pack_id: string | null
+          pack_name: string
+          price: number
+          reviewed_at: string | null
+          status: string
+          tx_hash: string
+          user_id: string
+          wallet_id: string | null
+        }
+        Insert: {
+          address: string
+          asset: string
+          coins: number
+          created_at?: string
+          currency: string
+          id?: string
+          network: string
+          note?: string | null
+          pack_id?: string | null
+          pack_name: string
+          price: number
+          reviewed_at?: string | null
+          status?: string
+          tx_hash: string
+          user_id: string
+          wallet_id?: string | null
+        }
+        Update: {
+          address?: string
+          asset?: string
+          coins?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          network?: string
+          note?: string | null
+          pack_id?: string | null
+          pack_name?: string
+          price?: number
+          reviewed_at?: string | null
+          status?: string
+          tx_hash?: string
+          user_id?: string
+          wallet_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coin_purchases_pack_id_fkey"
+            columns: ["pack_id"]
+            isOneToOne: false
+            referencedRelation: "coin_packs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coin_purchases_wallet_id_fkey"
+            columns: ["wallet_id"]
+            isOneToOne: false
+            referencedRelation: "crypto_wallets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       coin_transactions: {
         Row: {
           amount: number
@@ -35,6 +140,33 @@ export type Database = {
           id?: string
           reason?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      crypto_wallets: {
+        Row: {
+          active: boolean
+          address: string
+          asset: string
+          created_at: string
+          id: string
+          network: string
+        }
+        Insert: {
+          active?: boolean
+          address: string
+          asset: string
+          created_at?: string
+          id?: string
+          network: string
+        }
+        Update: {
+          active?: boolean
+          address?: string
+          asset?: string
+          created_at?: string
+          id?: string
+          network?: string
         }
         Relationships: []
       }
@@ -129,9 +261,17 @@ export type Database = {
         }
         Returns: boolean
       }
+      review_coin_purchase: {
+        Args: { _approve: boolean; _note?: string; _purchase_id: string }
+        Returns: string
+      }
       spend_coins: {
         Args: { _amount: number; _reason: string; _user_id: string }
         Returns: number
+      }
+      submit_coin_purchase: {
+        Args: { _pack_id: string; _tx_hash: string; _wallet_id: string }
+        Returns: string
       }
     }
     Enums: {

@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -36,6 +36,7 @@ function Readings() {
       <div className="mx-auto max-w-5xl px-5">
         <div className="mb-6 flex flex-wrap items-center gap-3">
           <input placeholder="Search questions or signs…" className="input-mystic flex-1" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Link to="/admin/coins" className="text-sm text-gold underline">Coin payments</Link>
           <button onClick={signOut} className="text-sm text-muted-foreground hover:text-foreground">Sign out</button>
         </div>
         {q.isLoading && <p className="text-muted-foreground">Loading…</p>}

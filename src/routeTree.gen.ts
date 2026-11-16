@@ -27,6 +27,7 @@ import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as AuthenticatedCoinsRouteImport } from './routes/_authenticated/coins'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ConsultingIndexRouteImport } from './routes/consulting.index'
 import { Route as ConsultingCaseStudiesRouteImport } from './routes/consulting.case-studies'
@@ -41,6 +42,7 @@ import { Route as SpallPhotosRouteImport } from './routes/spall.photos'
 import { Route as SpallReportsRouteImport } from './routes/spall.reports'
 import { Route as SpallSettingsRouteImport } from './routes/spall.settings'
 import { Route as SpallStandardsRouteImport } from './routes/spall.standards'
+import { Route as AuthenticatedAdminCoinsRouteImport } from './routes/_authenticated/admin.coins'
 import { Route as AuthenticatedAdminReadingsRouteImport } from './routes/_authenticated/admin.readings'
 import { Route as SpallDefectsIndexRouteImport } from './routes/spall.defects.index'
 import { Route as SpallDefectsIdRouteImport } from './routes/spall.defects.$id'
@@ -138,6 +140,11 @@ const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   path: '/account',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCoinsRoute = AuthenticatedCoinsRouteImport.update({
+  id: '/coins',
+  path: '/coins',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -208,6 +215,11 @@ const SpallStandardsRoute = SpallStandardsRouteImport.update({
   path: '/spall/standards',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminCoinsRoute = AuthenticatedAdminCoinsRouteImport.update({
+  id: '/admin/coins',
+  path: '/admin/coins',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAdminReadingsRoute =
   AuthenticatedAdminReadingsRouteImport.update({
     id: '/admin/readings',
@@ -263,6 +275,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/coins': typeof AuthenticatedCoinsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/consulting/case-studies': typeof ConsultingCaseStudiesRoute
   '/consulting/pricing': typeof ConsultingPricingRoute
@@ -277,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/consulting/': typeof ConsultingIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/spall/': typeof SpallIndexRoute
+  '/admin/coins': typeof AuthenticatedAdminCoinsRoute
   '/admin/readings': typeof AuthenticatedAdminReadingsRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
@@ -303,6 +317,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/coins': typeof AuthenticatedCoinsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/consulting/case-studies': typeof ConsultingCaseStudiesRoute
   '/consulting/pricing': typeof ConsultingPricingRoute
@@ -317,6 +332,7 @@ export interface FileRoutesByTo {
   '/consulting': typeof ConsultingIndexRoute
   '/services': typeof ServicesIndexRoute
   '/spall': typeof SpallIndexRoute
+  '/admin/coins': typeof AuthenticatedAdminCoinsRoute
   '/admin/readings': typeof AuthenticatedAdminReadingsRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
@@ -345,6 +361,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
+  '/_authenticated/coins': typeof AuthenticatedCoinsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/consulting/case-studies': typeof ConsultingCaseStudiesRoute
   '/consulting/pricing': typeof ConsultingPricingRoute
@@ -359,6 +376,7 @@ export interface FileRoutesById {
   '/consulting/': typeof ConsultingIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/spall/': typeof SpallIndexRoute
+  '/_authenticated/admin/coins': typeof AuthenticatedAdminCoinsRoute
   '/_authenticated/admin/readings': typeof AuthenticatedAdminReadingsRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
@@ -387,6 +405,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/account'
+    | '/coins'
     | '/blog/$slug'
     | '/consulting/case-studies'
     | '/consulting/pricing'
@@ -401,6 +420,7 @@ export interface FileRouteTypes {
     | '/consulting/'
     | '/services/'
     | '/spall/'
+    | '/admin/coins'
     | '/admin/readings'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
@@ -427,6 +447,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/account'
+    | '/coins'
     | '/blog/$slug'
     | '/consulting/case-studies'
     | '/consulting/pricing'
@@ -441,6 +462,7 @@ export interface FileRouteTypes {
     | '/consulting'
     | '/services'
     | '/spall'
+    | '/admin/coins'
     | '/admin/readings'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
@@ -468,6 +490,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/_authenticated/account'
+    | '/_authenticated/coins'
     | '/blog/$slug'
     | '/consulting/case-studies'
     | '/consulting/pricing'
@@ -482,6 +505,7 @@ export interface FileRouteTypes {
     | '/consulting/'
     | '/services/'
     | '/spall/'
+    | '/_authenticated/admin/coins'
     | '/_authenticated/admin/readings'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
@@ -658,6 +682,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/coins': {
+      id: '/_authenticated/coins'
+      path: '/coins'
+      fullPath: '/coins'
+      preLoaderRoute: typeof AuthenticatedCoinsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/$slug'
@@ -756,6 +787,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpallStandardsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/coins': {
+      id: '/_authenticated/admin/coins'
+      path: '/admin/coins'
+      fullPath: '/admin/coins'
+      preLoaderRoute: typeof AuthenticatedAdminCoinsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/readings': {
       id: '/_authenticated/admin/readings'
       path: '/admin/readings'
@@ -810,11 +848,15 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
+  AuthenticatedCoinsRoute: typeof AuthenticatedCoinsRoute
+  AuthenticatedAdminCoinsRoute: typeof AuthenticatedAdminCoinsRoute
   AuthenticatedAdminReadingsRoute: typeof AuthenticatedAdminReadingsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountRoute: AuthenticatedAccountRoute,
+  AuthenticatedCoinsRoute: AuthenticatedCoinsRoute,
+  AuthenticatedAdminCoinsRoute: AuthenticatedAdminCoinsRoute,
   AuthenticatedAdminReadingsRoute: AuthenticatedAdminReadingsRoute,
 }
 

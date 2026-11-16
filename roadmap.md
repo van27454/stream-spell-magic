@@ -3,7 +3,8 @@
 - [x] 19 public pages, design system, animations, SEO, sitemap, booking/contact via email
 - [ ] Accounts, member sanctuary data, practitioner dashboard + roles — needs Lovable Cloud go-ahead
 - [ ] Payments for sessions/membership — needs provider choice
-- [ ] Crypto coin-pack checkout and verified wallet credits — waiting on provider, packs/prices, currencies/networks and payment credentials
+- [x] Crypto coin packs: owner adds packs + wallets, visitors submit transaction ID, owner approves → coins credited
+- [ ] Crypto purchase email notices — waiting on email domain
 - [x] Journal article pages
 - [x] Tarot: full 78-card deck (Major + Minor Arcana)
 ## Spall inspection app (/spall)

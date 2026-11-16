@@ -52,7 +52,7 @@ function Account() {
                 <p className="mt-1 text-sm text-muted-foreground">coins · each oracle reading costs 1 coin</p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Link to="/oracle" className="btn-gold">Ask the oracle</Link>
-                  <button disabled className="rounded-full border border-border px-4 py-2 text-sm opacity-60" title="Coming soon">Buy coins (coming soon)</button>
+                  <Link to="/coins" className="rounded-full border border-gold/60 px-4 py-2 text-sm text-gold-soft hover:bg-gold/10">Buy coins</Link>
                 </div>
                 {data.transactions.length > 0 && (
                   <ul className="mt-5 space-y-1 text-sm">

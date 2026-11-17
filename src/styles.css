@@ -148,10 +148,46 @@
   --gradient-gold: linear-gradient(135deg, var(--gold-soft), var(--gold) 55%, oklch(0.62 0.12 75));
   --shadow-glow: 0 0 40px -8px oklch(0.77 0.14 88 / 0.45);
   --shadow-violet: 0 20px 60px -20px oklch(0.55 0.25 285 / 0.5);
+  --glass-bg: linear-gradient(160deg, oklch(0.2 0.05 298 / 0.55), oklch(0.12 0.03 295 / 0.45));
+  --input-bg: oklch(0.1 0.02 290 / 0.6);
+  --tarot-back-bg: linear-gradient(160deg, oklch(0.17 0.05 298), oklch(0.11 0.03 295));
+  --tarot-front-bg: linear-gradient(165deg, oklch(0.2 0.05 298), oklch(0.12 0.03 295));
   background: var(--background);
   color: var(--foreground);
   font-family: "Manrope", system-ui, sans-serif;
   min-height: 100vh;
+  transition: background 0.5s, color 0.5s;
+}
+
+/* Light mode for the mystic site (class set on <html> by the theme toggle) */
+.mystic-light .mystic {
+  --background: oklch(0.975 0.012 290);
+  --foreground: oklch(0.26 0.04 292);
+  --card: oklch(1 0 0 / 0.65);
+  --card-foreground: oklch(0.26 0.04 292);
+  --popover: oklch(0.99 0.005 290);
+  --popover-foreground: oklch(0.26 0.04 292);
+  --primary: oklch(0.58 0.13 82);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.93 0.02 295);
+  --secondary-foreground: oklch(0.26 0.04 292);
+  --muted: oklch(0.93 0.02 295);
+  --muted-foreground: oklch(0.46 0.04 292);
+  --accent: oklch(0.48 0.2 290);
+  --accent-foreground: oklch(0.99 0 0);
+  --gold: oklch(0.58 0.13 82);
+  --gold-soft: oklch(0.5 0.12 80);
+  --violet: oklch(0.48 0.2 290);
+  --night: oklch(0.94 0.015 292);
+  --border: oklch(0.55 0.1 82 / 0.3);
+  --input: oklch(0.5 0.1 82 / 0.45);
+  --ring: oklch(0.58 0.13 82);
+  --glass-bg: linear-gradient(160deg, oklch(1 0 0 / 0.75), oklch(0.96 0.015 292 / 0.6));
+  --input-bg: oklch(1 0 0 / 0.8);
+  --tarot-back-bg: linear-gradient(160deg, oklch(0.93 0.03 295), oklch(0.87 0.04 295));
+  --tarot-front-bg: linear-gradient(165deg, oklch(0.97 0.02 292), oklch(0.92 0.03 295));
+  --shadow-glow: 0 0 40px -8px oklch(0.58 0.13 82 / 0.35);
+  --shadow-violet: 0 20px 60px -20px oklch(0.48 0.2 290 / 0.35);
 }
 .mystic h1, .mystic h2, .mystic h3, .mystic .serif { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
 
@@ -163,7 +199,7 @@
 }
 
 @utility glass {
-  background: linear-gradient(160deg, oklch(0.2 0.05 298 / 0.55), oklch(0.12 0.03 295 / 0.45));
+  background: var(--glass-bg);
   backdrop-filter: blur(14px);
   border: 1px solid var(--color-border);
   border-radius: 1.25rem;
@@ -191,8 +227,9 @@
   background: var(--gradient-gold); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 @utility input-mystic {
-  width: 100%; border-radius: 0.75rem; border: 1px solid var(--color-input);
-  background: oklch(0.1 0.02 290 / 0.6); padding: 0.75rem 1rem; font-size: 0.9rem; color: var(--color-foreground);
+  width: 100%; border-radius: 0.75rem; border: 1px solid var(--input);
+  background: var(--input-bg); padding: 0.75rem 1rem; font-size: 0.9rem; color: var(--foreground);
+  &::placeholder { color: var(--muted-foreground); opacity: 0.7; }
   &:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px oklch(0.77 0.14 88 / 0.15); }
 }
 @utility eyebrow {
@@ -221,8 +258,8 @@
 .mystic .tarot-flip { position: relative; height: 100%; width: 100%; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(.2,.8,.2,1); }
 .mystic .tarot-flip.revealed { transform: rotateY(180deg); }
 .mystic .tarot-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 0.75rem; box-shadow: 0 12px 30px -18px oklch(0 0 0 / 0.9); }
-.mystic .tarot-back { display: flex; align-items: center; justify-content: center; border: 1px solid oklch(0.77 0.14 88 / 0.35); background: linear-gradient(160deg, oklch(0.17 0.05 298), oklch(0.11 0.03 295)); }
-.mystic .tarot-front { transform: rotateY(180deg); border: 1px solid oklch(0.77 0.14 88 / 0.5); background: linear-gradient(165deg, oklch(0.2 0.05 298), oklch(0.12 0.03 295)); }
+.mystic .tarot-back { display: flex; align-items: center; justify-content: center; border: 1px solid oklch(0.77 0.14 88 / 0.35); background: var(--tarot-back-bg); }
+.mystic .tarot-front { transform: rotateY(180deg); border: 1px solid oklch(0.77 0.14 88 / 0.5); background: var(--tarot-front-bg); }
 .mystic .tarot-front.tarot-reversed { transform: rotateY(180deg) rotateZ(180deg); }
 @media (prefers-reduced-motion: reduce) {
   .animate-spin3d, .animate-spinY, .animate-flicker, .animate-floaty, .animate-glowpulse, .animate-moonphase, .animate-pagein { animation: none; }

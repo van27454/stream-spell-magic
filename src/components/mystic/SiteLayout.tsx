@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { SITE } from "@/lib/mystic-content";
 
 const NAV = [
@@ -76,6 +76,31 @@ function Logo() {
   );
 }
 
+function ThemeToggle() {
+  const [light, setLight] = useState(false);
+  useEffect(() => {
+    const saved = window.localStorage.getItem("streamspell-theme");
+    const isLight = saved ? saved === "light" : window.matchMedia("(prefers-color-scheme: light)").matches;
+    setLight(isLight);
+    document.documentElement.classList.toggle("mystic-light", isLight);
+  }, []);
+  const toggle = () => {
+    const next = !light;
+    setLight(next);
+    document.documentElement.classList.toggle("mystic-light", next);
+    window.localStorage.setItem("streamspell-theme", next ? "light" : "dark");
+  };
+  return (
+    <button
+      onClick={toggle}
+      aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
+      className="grid h-9 w-9 place-items-center rounded-full border border-border/60 text-foreground/75 transition-colors hover:border-gold hover:text-gold-soft"
+    >
+      {light ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+    </button>
+  );
+}
+
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const path = useRouterState({ select: (s) => s.location.pathname });
@@ -95,6 +120,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <Link to="/account" className="hidden text-sm text-foreground/75 hover:text-gold-soft sm:inline">My sanctuary</Link>
             <Link to="/book" className="btn-gold !px-5 !py-2.5">Book a session</Link>
             <button className="lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>

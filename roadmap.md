@@ -4,6 +4,8 @@
 - [ ] Accounts, member sanctuary data, practitioner dashboard + roles — needs Lovable Cloud go-ahead
 - [ ] Payments for sessions/membership — needs provider choice
 - [x] Crypto coin packs: owner adds packs + wallets, visitors submit transaction ID, owner approves → coins credited
+- [x] Add the confirmed Token pack: 50 coins for 20 USDT with the owner's USDT TRC-20 wallet
+- [ ] Verify a real crypto payment and owner approval — requires owner-sent payment and transaction ID; wallet funds cannot be sent by the app agent
 - [ ] Crypto purchase email notices — waiting on email domain
 - [x] Journal article pages
 - [x] Tarot: full 78-card deck (Major + Minor Arcana)

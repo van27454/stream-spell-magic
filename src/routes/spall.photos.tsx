@@ -13,7 +13,7 @@ export const Route = createFileRoute("/spall/photos")({
 });
 
 interface Box { x: number; y: number; w: number; h: number; label: string }
-interface Photo { id: string; url: string; name: string; defectId: string; note: string; boxes: Box[]; file: File; reading?: string; error?: string; busy?: boolean }
+interface Photo { id: string; url: string; name: string; defectId: string; note: string; boxes: Box[]; file: File; reading?: string | undefined; error?: string | undefined; busy?: boolean | undefined }
 
 function Photos() {
   const { defects } = useStore();
@@ -33,7 +33,7 @@ function Photos() {
     setP(ph.id, { busy: true, error: undefined });
     const b64 = await new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] ?? ""); r.onerror = rej; r.readAsDataURL(ph.file); });
     try {
-      const out = await analyze({ data: { image: b64, mediaType: type as "image/jpeg", note: ph.note || undefined } });
+      const out = await analyze({ data: { image: b64, mediaType: type as "image/jpeg", ...(ph.note ? { note: ph.note } : {}) } });
       setP(ph.id, out.ok ? { reading: out.text, busy: false } : { error: out.error, busy: false });
     } catch { setP(ph.id, { error: "Something went wrong. Please try again.", busy: false }); }
   };

@@ -10,3 +10,6 @@
 <!-- LOVABLE:END -->
 - Oracle readings are saved server-side with the admin client after generation; only users with the admin role (user_roles + has_role) can read them — visitors are anonymous.
 - Owner pages live under _authenticated/ (ssr:false gate) with sign-in at /auth.
+
+- Free palm-photo reading lives on the spiritual Oracle page; Spall photos remain inspection annotations, keeping the two domains separate.
+- Palm upload validation is shared between the browser and server so supported formats and size limits stay aligned.

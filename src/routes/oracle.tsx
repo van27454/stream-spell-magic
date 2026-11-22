@@ -3,9 +3,10 @@ import { SiteLayout, PageHero, MoonPhase } from "@/components/mystic/SiteLayout"
 import { ZodiacGuide } from "@/components/mystic/ZodiacGuide";
 import { seo } from "@/lib/seo";
 import { AskOracle } from "@/components/mystic/AskOracle";
+import { PalmReading } from "@/components/mystic/PalmReading";
 
 export const Route = createFileRoute("/oracle")({
-  head: () => seo("Oracle & Tarot Card Readings", "Ask the oracle a question or draw three tarot cards — past, present and the path ahead — with readings written for reflection and personal transformation."),
+  head: () => seo("Oracle, Tarot & Free Palm Readings", "Ask the oracle, draw tarot cards or upload a hand photo for a free symbolic palm reading with Streamspell."),
   component: Oracle,
 });
 
@@ -18,6 +19,7 @@ function Oracle() {
         Gentle themes for each sign, written to spark reflection — not to decide for you.
       </PageHero>
       <AskOracle />
+      <PalmReading />
       <div className="h-16" />
       <ZodiacGuide />
       <p className="mx-auto mt-10 max-w-2xl px-5 text-center text-xs text-muted-foreground">Forecasts are general and symbolic. Do not use predictions as a substitute for professional financial or betting advice.</p>

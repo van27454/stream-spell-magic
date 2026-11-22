@@ -1,14 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState, type MouseEvent } from "react";
-import { Upload, Trash2, Sparkles } from "lucide-react";
-import { useServerFn } from "@tanstack/react-start";
-import { analyzeSpallPhoto } from "@/lib/spall-ai.functions";
+import { Upload, Trash2 } from "lucide-react";
 import { AppShell, Card } from "@/components/AppShell";
 import { useStore } from "@/lib/store";
 import { meta } from "@/lib/meta";
 
 export const Route = createFileRoute("/spall/photos")({
-  head: () => meta("Free Photo Reading", "Send a photo of concrete and get a free AI first look at possible spalling, cracks and rust."),
+  head: () => meta("Photo Analysis", "Annotate concrete inspection photos and link visible areas to defect records."),
   component: Photos,
 });
 
@@ -24,22 +22,9 @@ function Photos() {
   const cur = photos.find((p) => p.id === sel);
   const upd = (p: Partial<Photo>) => setPhotos(photos.map((x) => (x.id === sel ? { ...x, ...p } : x)));
 
-  const analyze = useServerFn(analyzeSpallPhoto);
-  const setP = (id: string, p: Partial<Photo>) => setPhotos((all) => all.map((x) => (x.id === id ? { ...x, ...p } : x)));
-  const runReading = async (ph: Photo) => {
-    const type = ph.file.type;
-    if (!["image/jpeg", "image/png", "image/webp"].includes(type)) return setP(ph.id, { error: "Please use a JPG, PNG or WebP photo." });
-    if (ph.file.size > 4_400_000) return setP(ph.id, { error: "Photo is too large. Please use one under 4 MB." });
-    setP(ph.id, { busy: true, error: undefined });
-    const b64 = await new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] ?? ""); r.onerror = rej; r.readAsDataURL(ph.file); });
-    try {
-      const out = await analyze({ data: { image: b64, mediaType: type as "image/jpeg", ...(ph.note ? { note: ph.note } : {}) } });
-      setP(ph.id, out.ok ? { reading: out.text, busy: false } : { error: out.error, busy: false });
-    } catch { setP(ph.id, { error: "Something went wrong. Please try again.", busy: false }); }
-  };
-
   const pos = (e: MouseEvent) => {
-    const r = ref.current!.getBoundingClientRect();
+    const r = ref.current?.getBoundingClientRect();
+    if (!r) return { x: 0, y: 0 };
     return { x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 };
   };
 
@@ -94,12 +79,7 @@ function Photos() {
                     <button aria-label="Remove area" className="btn" onClick={() => upd({ boxes: cur.boxes.filter((_, j) => j !== i) })}><Trash2 className="h-4 w-4" /></button></li>
                 ))}
               </ul>
-              <div className="mt-4 rounded-md border p-3">
-                <button className="btn btn-primary" disabled={cur.busy} onClick={() => runReading(cur)}><Sparkles className="h-4 w-4" /> {cur.busy ? "Reading photo…" : cur.reading ? "Read again" : "Get free reading"}</button>
-                {cur.error && <p role="alert" className="mt-2 text-sm text-destructive">{cur.error}</p>}
-                {cur.reading && <div className="mt-3 whitespace-pre-wrap text-sm">{cur.reading}</div>}
-                <p className="mt-3 text-xs text-muted-foreground">Free AI first look. These are <em>possible visual indicators</em> for you to confirm, reject or edit — a photo alone can never establish structural safety. Photos are not saved.</p>
-              </div>
+
             </>
           )}
         </Card>

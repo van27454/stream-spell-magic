@@ -29,6 +29,13 @@
       "when": 1794779845051,
       "tag": "0003_crypto_coin_purchases",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795376829764,
+      "tag": "0004_spall_paid_readings_and_workspace",
+      "breakpoints": true
     }
   ]
 }

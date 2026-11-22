@@ -227,6 +227,87 @@ export type Database = {
         }
         Relationships: []
       }
+      spall_ai_access: {
+        Row: {
+          blocked: boolean
+          id: boolean
+          message: string
+          updated_at: string
+        }
+        Insert: {
+          blocked?: boolean
+          id?: boolean
+          message?: string
+          updated_at?: string
+        }
+        Update: {
+          blocked?: boolean
+          id?: boolean
+          message?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      spall_readings: {
+        Row: {
+          cost: number
+          created_at: string
+          defect_id: string
+          error: string | null
+          filename: string
+          id: string
+          image_data: string
+          note: string
+          reading: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          cost?: number
+          created_at?: string
+          defect_id?: string
+          error?: string | null
+          filename: string
+          id: string
+          image_data: string
+          note?: string
+          reading?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          cost?: number
+          created_at?: string
+          defect_id?: string
+          error?: string | null
+          filename?: string
+          id?: string
+          image_data?: string
+          note?: string
+          reading?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      spall_workspaces: {
+        Row: {
+          data: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          data?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          data?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -252,6 +333,26 @@ export type Database = {
     Functions: {
       add_coins: {
         Args: { _amount: number; _reason: string; _user_id: string }
+        Returns: number
+      }
+      begin_spall_reading: {
+        Args: {
+          _defect_id: string
+          _filename: string
+          _id: string
+          _image_data: string
+          _note: string
+          _user_id: string
+        }
+        Returns: Json
+      }
+      finish_spall_reading: {
+        Args: {
+          _error: string
+          _id: string
+          _reading: string
+          _user_id: string
+        }
         Returns: number
       }
       has_role: {

@@ -12,7 +12,8 @@ export const Route = createFileRoute("/spall/reports")({
 
 function Reports() {
   const { projects, defects } = useStore();
-  const [pid, setPid] = useState(projects[0]?.id ?? "");
+  const [selectedProject, setPid] = useState("");
+  const pid = selectedProject || projects[0]?.id || "";
   const [rev, setRev] = useState("A");
   const [company, setCompany] = useState("Streamspell");
   const p = projects.find((x) => x.id === pid);

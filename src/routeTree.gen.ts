@@ -44,6 +44,7 @@ import { Route as SpallSettingsRouteImport } from './routes/spall.settings'
 import { Route as SpallStandardsRouteImport } from './routes/spall.standards'
 import { Route as AuthenticatedAdminCoinsRouteImport } from './routes/_authenticated/admin.coins'
 import { Route as AuthenticatedAdminReadingsRouteImport } from './routes/_authenticated/admin.readings'
+import { Route as AuthenticatedSpallReadingsRouteImport } from './routes/_authenticated/spall.readings'
 import { Route as SpallDefectsIndexRouteImport } from './routes/spall.defects.index'
 import { Route as SpallDefectsIdRouteImport } from './routes/spall.defects.$id'
 import { Route as SpallInspectionsIndexRouteImport } from './routes/spall.inspections.index'
@@ -226,6 +227,12 @@ const AuthenticatedAdminReadingsRoute =
     path: '/admin/readings',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedSpallReadingsRoute =
+  AuthenticatedSpallReadingsRouteImport.update({
+    id: '/spall/readings',
+    path: '/spall/readings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const SpallDefectsIndexRoute = SpallDefectsIndexRouteImport.update({
   id: '/spall/defects/',
   path: '/spall/defects/',
@@ -292,6 +299,7 @@ export interface FileRoutesByFullPath {
   '/spall/': typeof SpallIndexRoute
   '/admin/coins': typeof AuthenticatedAdminCoinsRoute
   '/admin/readings': typeof AuthenticatedAdminReadingsRoute
+  '/spall/readings': typeof AuthenticatedSpallReadingsRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
   '/spall/projects/$id': typeof SpallProjectsIdRoute
@@ -334,6 +342,7 @@ export interface FileRoutesByTo {
   '/spall': typeof SpallIndexRoute
   '/admin/coins': typeof AuthenticatedAdminCoinsRoute
   '/admin/readings': typeof AuthenticatedAdminReadingsRoute
+  '/spall/readings': typeof AuthenticatedSpallReadingsRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
   '/spall/projects/$id': typeof SpallProjectsIdRoute
@@ -378,6 +387,7 @@ export interface FileRoutesById {
   '/spall/': typeof SpallIndexRoute
   '/_authenticated/admin/coins': typeof AuthenticatedAdminCoinsRoute
   '/_authenticated/admin/readings': typeof AuthenticatedAdminReadingsRoute
+  '/_authenticated/spall/readings': typeof AuthenticatedSpallReadingsRoute
   '/spall/defects/$id': typeof SpallDefectsIdRoute
   '/spall/inspections/new': typeof SpallInspectionsNewRoute
   '/spall/projects/$id': typeof SpallProjectsIdRoute
@@ -422,6 +432,7 @@ export interface FileRouteTypes {
     | '/spall/'
     | '/admin/coins'
     | '/admin/readings'
+    | '/spall/readings'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
     | '/spall/projects/$id'
@@ -464,6 +475,7 @@ export interface FileRouteTypes {
     | '/spall'
     | '/admin/coins'
     | '/admin/readings'
+    | '/spall/readings'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
     | '/spall/projects/$id'
@@ -507,6 +519,7 @@ export interface FileRouteTypes {
     | '/spall/'
     | '/_authenticated/admin/coins'
     | '/_authenticated/admin/readings'
+    | '/_authenticated/spall/readings'
     | '/spall/defects/$id'
     | '/spall/inspections/new'
     | '/spall/projects/$id'
@@ -801,6 +814,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminReadingsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/spall/readings': {
+      id: '/_authenticated/spall/readings'
+      path: '/spall/readings'
+      fullPath: '/spall/readings'
+      preLoaderRoute: typeof AuthenticatedSpallReadingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/spall/defects/': {
       id: '/spall/defects/'
       path: '/spall/defects'
@@ -851,6 +871,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCoinsRoute: typeof AuthenticatedCoinsRoute
   AuthenticatedAdminCoinsRoute: typeof AuthenticatedAdminCoinsRoute
   AuthenticatedAdminReadingsRoute: typeof AuthenticatedAdminReadingsRoute
+  AuthenticatedSpallReadingsRoute: typeof AuthenticatedSpallReadingsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -858,6 +879,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCoinsRoute: AuthenticatedCoinsRoute,
   AuthenticatedAdminCoinsRoute: AuthenticatedAdminCoinsRoute,
   AuthenticatedAdminReadingsRoute: AuthenticatedAdminReadingsRoute,
+  AuthenticatedSpallReadingsRoute: AuthenticatedSpallReadingsRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

@@ -1,6 +1,8 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { LayoutDashboard, FolderKanban, ClipboardList, AlertTriangle, Camera, FileText, BookOpen, Settings, Menu, X, Plus, Mail } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useSpallWorkspace } from "@/hooks/use-spall-workspace";
 
 const NAV = [
   { to: "/spall", label: "Dashboard", icon: LayoutDashboard },
@@ -8,6 +10,7 @@ const NAV = [
   { to: "/spall/inspections", label: "Inspections", icon: ClipboardList },
   { to: "/spall/defects", label: "Defects", icon: AlertTriangle },
   { to: "/spall/photos", label: "Photo Analysis", icon: Camera },
+  { to: "/spall/readings", label: "Saved readings", icon: FileText },
   { to: "/spall/reports", label: "Reports", icon: FileText },
   { to: "/spall/standards", label: "Standards & Guidance", icon: BookOpen },
   { to: "/spall/settings", label: "Settings", icon: Settings },
@@ -49,6 +52,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 
 export function AppShell({ title, actions, children }: { title: string; actions?: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const workspace = useSpallWorkspace();
   return (
     <div className="min-h-screen bg-background">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-sidebar p-4 text-sidebar-foreground lg:flex print:hidden">
@@ -78,6 +82,7 @@ export function AppShell({ title, actions, children }: { title: string; actions?
           <button className="lg:hidden" aria-label="Open menu" onClick={() => setOpen(true)}><Menu className="h-5 w-5" /></button>
           <h1 className="truncate font-display text-lg font-bold tracking-tight sm:text-xl lg:col-start-1 lg:col-end-3">{title}</h1>
           <div className="flex shrink-0 items-center gap-2">
+            <Button asChild variant="outline" size="sm"><Link to={workspace.userId ? "/account" : "/auth"}>{workspace.userId ? "Wallet" : "Sign in"}</Link></Button>
             {actions ?? (
               <Link to="/spall/inspections/new" className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-2 text-sm font-semibold text-accent-foreground hover:bg-accent/90">
                 <Plus className="h-4 w-4" /> <span className="hidden sm:inline">New Inspection</span>
@@ -85,7 +90,10 @@ export function AppShell({ title, actions, children }: { title: string; actions?
             )}
           </div>
         </header>
-        <main className="px-4 py-6 sm:px-8">{children}</main>
+        <main className="px-4 py-6 sm:px-8">
+          {workspace.error && <div role="alert" className="mb-4 flex flex-wrap items-center gap-3 border border-destructive/40 bg-destructive/5 p-3 text-sm"><span>{workspace.error}</span><Button variant="outline" size="sm" onClick={workspace.retry}>Retry</Button></div>}
+          {workspace.ready ? <><p role="status" className="mb-4 text-xs text-muted-foreground print:hidden">{workspace.userId ? workspace.saving ? "Saving inspections…" : workspace.error ? "Changes not saved" : "Inspections saved to your account" : "Guest workspace · Sign in to save inspections and use coins"}</p>{children}</> : !workspace.error && <p role="status" className="py-20 text-center text-sm text-muted-foreground">Loading your inspections…</p>}
+        </main>
       </div>
     </div>
   );

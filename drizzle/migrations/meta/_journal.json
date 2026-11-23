@@ -36,6 +36,13 @@
       "when": 1795376829764,
       "tag": "0004_spall_paid_readings_and_workspace",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795400298381,
+      "tag": "0005_serialize_spall_reading_reservations",
+      "breakpoints": true
     }
   ]
 }

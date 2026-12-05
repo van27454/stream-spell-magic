@@ -25,6 +25,7 @@ export type Database = {
           price: number
           sort: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           coins: number
@@ -66,6 +67,7 @@ export type Database = {
           user_id: string
           wallet_id: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           asset: string
@@ -127,6 +129,7 @@ export type Database = {
           reason: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -152,6 +155,7 @@ export type Database = {
           id: string
           network: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           address: string
@@ -181,6 +185,7 @@ export type Database = {
           sign: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           cards?: Json | null
           created_at?: string
@@ -211,6 +216,7 @@ export type Database = {
           id: string
           sign: string | null
         }
+        ComputedFields: never
         Insert: {
           coins?: number
           created_at?: string
@@ -234,6 +240,7 @@ export type Database = {
           message: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked?: boolean
           id?: boolean
@@ -262,6 +269,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cost?: number
           created_at?: string
@@ -292,17 +300,18 @@ export type Database = {
       }
       spall_workspaces: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          data?: Json
+          data?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -314,6 +323,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

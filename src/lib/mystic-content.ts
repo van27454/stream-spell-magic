@@ -7,9 +7,17 @@ export interface Service {
   summary: string;
   intro: string;
   symbol: string;
-  offerings: { name: string; duration: string; price: number; desc: string }[];
+  offerings: { name: string; duration: string; price: number; currency?: string; desc: string }[];
   themes: string[];
 }
+
+export const RECONCILIATION_SPELL = {
+  name: "Reconciliation Spell — Bring Back Your Ex",
+  duration: "Timing agreed before booking",
+  price: 50,
+  currency: "USD",
+  desc: "A symbolic spell for those hoping to reconnect with an ex-wife, husband or boyfriend. Focused on your intention for reconciliation, while respecting the other person's choices and boundaries. No reunion or result is guaranteed.",
+};
 
 export const SERVICES: Service[] = [
   {
@@ -18,6 +26,7 @@ export const SERVICES: Service[] = [
     intro: "Whether you are opening your heart to someone new, tending a long partnership, or releasing what has ended, a love reading offers a quiet space to see your patterns clearly and choose with intention.",
     themes: ["New connections", "Partnership harmony", "Healing after heartbreak", "Self-love and boundaries"],
     offerings: [
+      RECONCILIATION_SPELL,
       { name: "Heart Reading", duration: "45 min", price: 85, desc: "A tarot and symbol reading focused on one relationship question." },
       { name: "Venus Ritual Consultation", duration: "75 min", price: 140, desc: "A guided intention ritual with a personalised candle and journaling practice to take home." },
       { name: "Relationship Constellation", duration: "90 min", price: 180, desc: "A deeper session exploring the patterns you bring into love, with a written summary." },

@@ -35,7 +35,7 @@ function ServicePage() {
               <h2 className="mt-2 text-2xl">{o.name}</h2>
               <p className="mt-3 flex-1 text-sm text-muted-foreground">{o.desc}</p>
               <div className="mt-6 flex items-center justify-between">
-                <span className="serif text-3xl text-gold-soft">${o.price}</span>
+                <span className="serif text-3xl text-gold-soft">${o.price}{o.currency === "USD" && <span className="ml-1 text-sm">USD</span>}</span>
                 <Link to="/book" search={{ service: `${s.title} — ${o.name}` }} className="btn-gold !px-4 !py-2 text-sm">Book</Link>
               </div>
             </Reveal>

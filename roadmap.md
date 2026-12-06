@@ -1,5 +1,6 @@
 # Streamspell roadmap
 ## Spiritual site (root)
+- [x] Add the $50 USD reconciliation spell to love services, consulting prices and booking choices
 - [x] Switch free photo readings to reflective palm readings on the Oracle page; keep Spall photo annotation separate
 - [x] 19 public pages, design system, animations, SEO, sitemap, booking/contact via email
 - [ ] Accounts, member sanctuary data, practitioner dashboard + roles — needs Lovable Cloud go-ahead

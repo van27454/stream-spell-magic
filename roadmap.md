@@ -13,6 +13,7 @@
 - [x] Journal article pages
 - [x] Tarot: full 78-card deck (Major + Minor Arcana)
 ## Spall inspection app (/spall)
+- [x] Show the 1-coin concrete reading price in the wallet and crypto purchase page
 - [x] Paid concrete photo readings: 1 coin, authenticated wallet, saved private results, refunds and history
 - [x] Save real inspection workspace per account and remove sample inspection records
 - [x] Dashboard, projects, wizard, defects, photos, reports, standards, settings (local data)

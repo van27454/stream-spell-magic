@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteLayout, PageHero } from "@/components/mystic/SiteLayout";
+import { SPALL_READING_COST } from "@/lib/spall.schemas";
 
 export const Route = createFileRoute("/_authenticated/coins")({
   head: () => ({ meta: [{ title: "Buy coins with crypto | Streamspell" }, { name: "robots", content: "noindex" }, { name: "description", content: "Top up your Streamspell coin wallet with a crypto payment." }, { property: "og:title", content: "Buy coins with crypto | Streamspell" }, { property: "og:description", content: "Top up your Streamspell coin wallet with a crypto payment." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -49,6 +50,11 @@ function Coins() {
     <SiteLayout>
       <PageHero eyebrow="Coin wallet" title="Buy coins with crypto">Send a payment, paste the transaction ID, and your coins are added once the payment is checked.</PageHero>
       <div className="mx-auto max-w-3xl space-y-8 px-5 pb-16">
+        <section className="glass p-6">
+          <h2 className="text-2xl">Concrete readings · {SPALL_READING_COST} coin each</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Purchased coins go into the same wallet used for concrete damage readings. Send your real payment, submit its transaction ID, and wait for the owner to check and approve it before coins are added.</p>
+          <Link to="/spall/photos" className="mt-3 inline-block text-sm text-gold underline">Open concrete photo readings</Link>
+        </section>
         {notReady && <p className="glass p-6 text-center text-muted-foreground">Coin packs are not available yet. Please check back soon.</p>}
         {q.data && !notReady && (
           <form onSubmit={submit} className="glass space-y-6 p-8">

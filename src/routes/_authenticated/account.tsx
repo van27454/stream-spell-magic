@@ -8,6 +8,7 @@ import { getMyAccount, updateMyProfile } from "@/lib/account.functions";
 import type { TarotCard } from "@/lib/tarot.functions";
 import { SiteLayout, PageHero } from "@/components/mystic/SiteLayout";
 import { FORECASTS } from "@/lib/mystic-content";
+import { SPALL_READING_COST } from "@/lib/spall.schemas";
 
 export const Route = createFileRoute("/_authenticated/account")({
   head: () => ({ meta: [{ title: "My readings & wallet | Streamspell" }, { name: "robots", content: "noindex" }, { name: "description", content: "Your saved oracle readings and coin wallet." }, { property: "og:title", content: "My readings & wallet | Streamspell" }, { property: "og:description", content: "Your saved oracle readings and coin wallet." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -50,9 +51,11 @@ function Account() {
                 <div className="eyebrow">Coin wallet</div>
                 <div className="mt-2 font-display text-5xl text-gold">{data.profile.coins}</div>
                 <p className="mt-1 text-sm text-muted-foreground">coins · each oracle reading costs 1 coin</p>
+                <p className="mt-2 text-sm text-muted-foreground">Each concrete damage reading costs {SPALL_READING_COST} coin from this same wallet. Crypto purchases add coins after owner approval.</p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Link to="/oracle" className="btn-gold">Ask the oracle</Link>
                   <Link to="/coins" className="rounded-full border border-gold/60 px-4 py-2 text-sm text-gold-soft hover:bg-gold/10">Buy coins</Link>
+                  <Link to="/spall/photos" className="rounded-full border border-gold/60 px-4 py-2 text-sm text-gold-soft hover:bg-gold/10">Read concrete damage · {SPALL_READING_COST} coin</Link>
                 </div>
                 {data.transactions.length > 0 && (
                   <ul className="mt-5 space-y-1 text-sm">

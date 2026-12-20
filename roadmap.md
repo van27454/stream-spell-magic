@@ -7,6 +7,7 @@
 - [ ] Payments for sessions/membership — needs provider choice
 - [x] Crypto coin packs: owner adds packs + wallets, visitors submit transaction ID, owner approves → coins credited
 - [x] Add the confirmed Token pack: 50 coins for 20 USDT with the owner's USDT TRC-20 wallet
+- [ ] Reconciliation spell crypto payment and approval — waiting on whether approval marks the spell paid or credits coins, and the coin amount if applicable
 - [ ] Verify a real crypto payment and owner approval — requires owner-sent payment and transaction ID; wallet funds cannot be sent by the app agent
 - [ ] Crypto purchase email notices — waiting on email domain
 - [x] Journal article pages

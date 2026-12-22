@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Mail } from "lucide-react";
+import logo from "@/assets/streamspell-logo.asset.json";
 
 const NAV = [
   { to: "/consulting/services", label: "Services" },
@@ -15,7 +16,7 @@ export function ConsultLayout({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-30 border-b border-border bg-card/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
           <Link to="/consulting" className="flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-md bg-accent font-display text-sm font-bold text-accent-foreground">S</span>
+            <img src={logo.url} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-full" />
             <span className="leading-tight">
               <span className="block font-display font-bold">Streamspell</span>
               <span className="block text-[11px] uppercase tracking-widest text-muted-foreground">Personal consultations</span>

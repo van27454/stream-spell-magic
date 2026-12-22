@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { SITE } from "@/lib/mystic-content";
+import logo from "@/assets/streamspell-logo.asset.json";
 
 const NAV = [
   { to: "/services", label: "Services" },
@@ -66,11 +67,7 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
 function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2.5">
-      <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden>
-        <circle cx="16" cy="16" r="14" fill="none" stroke="var(--gold)" strokeWidth="0.8" />
-        <path d="M20 6a10 10 0 1 0 0 20a8 8 0 1 1 0-20Z" fill="var(--gold)" opacity=".9" />
-        <circle cx="22" cy="11" r="1" fill="var(--gold-soft)" />
-      </svg>
+      <img src={logo.url} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-full" />
       <span className="serif text-2xl tracking-wide">Streamspell</span>
     </Link>
   );

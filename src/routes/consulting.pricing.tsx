@@ -24,6 +24,8 @@ export const Route = createFileRoute("/consulting/pricing")({
           <p className="mt-5 font-display text-4xl font-bold">${RECONCILIATION_SPELL.price} {RECONCILIATION_SPELL.currency}</p>
           <p className="mt-4 max-w-2xl text-sm text-muted-foreground">{RECONCILIATION_SPELL.desc}</p>
           <Link to="/consulting/request" search={{ service: RECONCILIATION_SPELL.name }} className="mt-6 inline-block rounded-md bg-accent px-5 py-3 font-semibold text-accent-foreground">Request this spell</Link>
+          <p className="mt-4 text-sm text-muted-foreground">Pay 50 USDT on TRC-20 for this $50 service. Once the owner verifies and approves your payment, 50 coins are added to your wallet.</p>
+          <Link to="/coins" search={{ service: RECONCILIATION_SPELL.name }} className="mt-3 inline-block underline">Pay for reconciliation spell</Link>
         </article>
         <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-muted-foreground">The consultation format, timing and any other details are agreed before booking. No result is guaranteed.</p>
       </section>

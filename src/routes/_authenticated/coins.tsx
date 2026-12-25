@@ -6,8 +6,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { SiteLayout, PageHero } from "@/components/mystic/SiteLayout";
 import { SPALL_READING_COST } from "@/lib/spall.schemas";
 import { isTrc20Network, validCryptoTransaction, normalizeCryptoTransaction } from "@/lib/crypto-transactions";
+import { RECONCILIATION_SPELL } from "@/lib/mystic-content";
 
 export const Route = createFileRoute("/_authenticated/coins")({
+  validateSearch: (s: Record<string, unknown>): { service?: string } =>
+    typeof s["service"] === "string" ? { service: s["service"] } : {},
   head: () => ({ meta: [{ title: "Buy coins with crypto | Streamspell" }, { name: "robots", content: "noindex" }, { name: "description", content: "Top up your Streamspell coin wallet with a crypto payment." }, { property: "og:title", content: "Buy coins with crypto | Streamspell" }, { property: "og:description", content: "Top up your Streamspell coin wallet with a crypto payment." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Coins,
 });
@@ -15,6 +18,7 @@ export const Route = createFileRoute("/_authenticated/coins")({
 const STATUS: Record<string, string> = { pending: "Waiting for approval", approved: "Approved — coins added", rejected: "Not approved" };
 
 function Coins() {
+  const { service } = Route.useSearch();
   const qc = useQueryClient();
   const q = useQuery({
     queryKey: ["coin-shop"],
@@ -27,7 +31,8 @@ function Coins() {
       return { packs: packs.data ?? [], wallets: wallets.data ?? [], purchases: purchases.data ?? [] };
     },
   });
-  const [pack, setPack] = useState("");
+  const [selectedPack, setPack] = useState("");
+  const pack = selectedPack || (service === RECONCILIATION_SPELL.name ? q.data?.packs.find((x) => x.name === RECONCILIATION_SPELL.name)?.id ?? "" : "");
   const [wallet, setWallet] = useState("");
   const [tx, setTx] = useState("");
   const [busy, setBusy] = useState(false);
@@ -72,6 +77,7 @@ function Coins() {
                   </button>
                 ))}
               </div>
+              {p?.name === RECONCILIATION_SPELL.name && <p className="mt-3 text-sm text-muted-foreground">Reconciliation spell · $50 USD, payable here as 50 USDT. Owner approval credits 50 coins to your wallet once only. Please agree the spell timing with Streamspell separately; payment does not guarantee a reunion.</p>}
             </div>
             <div>
               <div className="eyebrow mb-3">2 · Choose how to pay</div>
@@ -81,7 +87,7 @@ function Coins() {
               </select>
               {w && p && (
                 <div className="mt-3 rounded-xl border border-gold/40 bg-gold/5 p-4 text-sm">
-                  <p>Send the {w.asset} equivalent of <span className="text-gold">{Number(p.price)} {p.currency}</span> on the <strong>{w.network}</strong> network to:</p>
+                  <p>{w.asset === p.currency ? "Send exactly " : `Send the ${w.asset} equivalent of `}<span className="text-gold">{Number(p.price)} {p.currency}</span> on the <strong>{w.network}</strong> network to:</p>
                   <div className="mt-2 flex items-center gap-2">
                     <code className="flex-1 break-all rounded bg-background/60 px-2 py-1 text-xs">{w.address}</code>
                     <button type="button" className="text-xs text-gold underline" onClick={() => { navigator.clipboard.writeText(w.address); toast.success("Address copied"); }}>Copy</button>
@@ -105,7 +111,7 @@ function Coins() {
             <ul className="divide-y divide-border/60 text-sm">
               {q.data.purchases.map((x) => (
                 <li key={x.id} className="flex flex-wrap justify-between gap-2 py-2">
-                  <span>{x.coins} coins · {Number(x.price)} {x.currency} · {x.asset}</span>
+                  <span>{x.pack_name} · {x.coins} coins · {Number(x.price)} {x.currency} · {x.asset}</span>
                   <span className={x.status === "approved" ? "text-gold" : x.status === "rejected" ? "text-destructive" : "text-muted-foreground"}>{STATUS[x.status]}{x.note ? ` — ${x.note}` : ""}</span>
                 </li>
               ))}

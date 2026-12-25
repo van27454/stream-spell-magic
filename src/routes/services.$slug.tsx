@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteLayout, PageHero, Reveal } from "@/components/mystic/SiteLayout";
-import { SERVICES } from "@/lib/mystic-content";
+import { SERVICES, RECONCILIATION_SPELL } from "@/lib/mystic-content";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/$slug")({
@@ -38,6 +38,7 @@ function ServicePage() {
                 <span className="serif text-3xl text-gold-soft">${o.price}{o.currency === "USD" && <span className="ml-1 text-sm">USD</span>}</span>
                 <Link to="/book" search={{ service: `${s.title} — ${o.name}` }} className="btn-gold !px-4 !py-2 text-sm">Book</Link>
               </div>
+              {o.name === RECONCILIATION_SPELL.name && <Link to="/coins" search={{ service: RECONCILIATION_SPELL.name }} className="mt-4 text-sm text-gold underline">Pay 50 USDT · receive 50 coins after approval</Link>}
             </Reveal>
           ))}
         </div>

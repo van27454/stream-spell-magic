@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteLayout, PageHero } from "@/components/mystic/SiteLayout";
+import { validCryptoTransaction, canApproveCryptoPurchase } from "@/lib/crypto-transactions";
 
 export const Route = createFileRoute("/_authenticated/admin/coins")({
   head: () => ({ meta: [{ title: "Coin payments | Streamspell" }, { name: "robots", content: "noindex" }, { name: "description", content: "Manage coin packs, wallets and crypto payments." }, { property: "og:title", content: "Coin payments | Streamspell" }, { property: "og:description", content: "Manage coin packs, wallets and crypto payments." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -29,6 +30,8 @@ function AdminCoins() {
   const refresh = () => qc.invalidateQueries({ queryKey: ["admin-coins"] });
   const [np, setNp] = useState({ name: "", coins: "", price: "", currency: "EUR" });
   const [nw, setNw] = useState({ asset: "", network: "", address: "" });
+  const [verified, setVerified] = useState<Record<string, boolean>>({});
+  const [reviewing, setReviewing] = useState<string | null>(null);
 
   const addPack = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,9 +51,15 @@ function AdminCoins() {
     if (error) toast.error(error.message); else refresh();
   };
   const review = async (id: string, approve: boolean) => {
+    if (reviewing) return;
+    const purchase = q.data?.isAdmin ? q.data.purchases.find((x) => x.id === id) : undefined;
+    if (approve && (!purchase || !canApproveCryptoPurchase(purchase.tx_hash, purchase.network, verified[id] ?? false))) { toast.error("Check the successful transfer, recipient, network, asset and amount before approving."); return; }
     const note = approve ? null : prompt("Reason shown to the visitor (optional):") || null;
+    setReviewing(id);
+    try {
     const { error } = await supabase.rpc("review_coin_purchase", { _purchase_id: id, _approve: approve, ...(note ? { _note: note } : {}) });
     if (error) toast.error(error.message); else { toast.success(approve ? "Approved — coins credited" : "Rejected"); refresh(); }
+    } finally { setReviewing(null); }
   };
 
   if (q.data && !q.data.isAdmin) return <SiteLayout><PageHero eyebrow="Owner dashboard" title="Owner access only" /></SiteLayout>;
@@ -73,7 +82,8 @@ function AdminCoins() {
                 <div className="flex flex-wrap justify-between gap-2"><span><strong>{x.pack_name}</strong> · {x.coins} coins · {Number(x.price)} {x.currency}</span><span className="text-muted-foreground">{new Date(x.created_at).toLocaleString()}</span></div>
                 <div className="text-xs text-muted-foreground">{x.asset} · {x.network} → <code className="break-all">{x.address}</code></div>
                 <div className="text-xs">Transaction: <code className="break-all text-gold-soft">{x.tx_hash}</code></div>
-                <div className="flex gap-2"><button onClick={() => review(x.id, true)} className="btn-gold px-4 py-1.5 text-sm">Approve & credit</button><button onClick={() => review(x.id, false)} className={pill}>Reject</button></div>
+                {validCryptoTransaction(x.tx_hash, x.network) ? <label className="flex items-start gap-2 text-xs"><input type="checkbox" checked={verified[x.id] ?? false} onChange={(e) => setVerified({ ...verified, [x.id]: e.target.checked })} />I checked the successful transfer on the block explorer: correct recipient, network, asset and full payment amount.</label> : <p className="text-xs text-destructive">Invalid transaction ID — this request cannot be approved. Reject it and ask for the real transaction ID.</p>}
+                <div className="flex gap-2"><button disabled={reviewing !== null || !canApproveCryptoPurchase(x.tx_hash, x.network, verified[x.id] ?? false)} onClick={() => review(x.id, true)} className="btn-gold px-4 py-1.5 text-sm disabled:opacity-50">Approve & credit</button><button disabled={reviewing !== null} onClick={() => review(x.id, false)} className={pill}>Reject</button></div>
               </li>
             ))}
           </ul>

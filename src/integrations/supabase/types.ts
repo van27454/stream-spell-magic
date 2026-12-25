@@ -372,6 +372,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_trc20_network: { Args: { _network: string }; Returns: boolean }
       review_coin_purchase: {
         Args: { _approve: boolean; _note?: string; _purchase_id: string }
         Returns: string
@@ -383,6 +384,10 @@ export type Database = {
       submit_coin_purchase: {
         Args: { _pack_id: string; _tx_hash: string; _wallet_id: string }
         Returns: string
+      }
+      valid_crypto_transaction: {
+        Args: { _network: string; _tx: string }
+        Returns: boolean
       }
     }
     Enums: {

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteLayout, PageHero } from "@/components/mystic/SiteLayout";
 import { SPALL_READING_COST } from "@/lib/spall.schemas";
+import { isTrc20Network, validCryptoTransaction, normalizeCryptoTransaction } from "@/lib/crypto-transactions";
 
 export const Route = createFileRoute("/_authenticated/coins")({
   head: () => ({ meta: [{ title: "Buy coins with crypto | Streamspell" }, { name: "robots", content: "noindex" }, { name: "description", content: "Top up your Streamspell coin wallet with a crypto payment." }, { property: "og:title", content: "Buy coins with crypto | Streamspell" }, { property: "og:description", content: "Top up your Streamspell coin wallet with a crypto payment." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -35,9 +36,10 @@ function Coins() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!pack || !wallet || tx.trim().length < 10) { toast.error("Choose a pack and wallet, then paste your transaction ID."); return; }
+    if (!p || !w) { toast.error("Choose a pack and wallet, then paste your transaction ID."); return; }
+    if (!validCryptoTransaction(tx, w.network)) { toast.error(isTrc20Network(w.network) ? "TRC-20 transaction ID must contain exactly 64 hexadecimal characters (0–9, a–f)." : "Enter a transaction ID between 10 and 200 characters."); return; }
     setBusy(true);
-    const { error } = await supabase.rpc("submit_coin_purchase", { _pack_id: pack, _wallet_id: wallet, _tx_hash: tx.trim() });
+    const { error } = await supabase.rpc("submit_coin_purchase", { _pack_id: pack, _wallet_id: wallet, _tx_hash: normalizeCryptoTransaction(tx, w.network) });
     setBusy(false);
     if (error) { toast.error(error.message.includes("duplicate") ? "That transaction ID was already submitted." : error.message); return; }
     toast.success("Payment submitted — your coins are added once it's approved.");
@@ -73,7 +75,7 @@ function Coins() {
             </div>
             <div>
               <div className="eyebrow mb-3">2 · Choose how to pay</div>
-              <select className="input-mystic" value={wallet} onChange={(e) => setWallet(e.target.value)}>
+              <select aria-label="Payment coin and network" className="input-mystic" value={wallet} onChange={(e) => setWallet(e.target.value)}>
                 <option value="">Select a coin and network</option>
                 {q.data.wallets.map((x) => <option key={x.id} value={x.id}>{x.asset} · {x.network}</option>)}
               </select>
@@ -90,7 +92,8 @@ function Coins() {
             </div>
             <div>
               <div className="eyebrow mb-3">3 · Paste your transaction ID</div>
-              <input className="input-mystic" maxLength={200} placeholder="Transaction hash / ID" value={tx} onChange={(e) => setTx(e.target.value)} />
+              <input aria-label="Transaction ID" aria-describedby="transaction-help" className="input-mystic" maxLength={200} placeholder="Transaction hash / ID" value={tx} onChange={(e) => setTx(e.target.value)} />
+              <p id="transaction-help" className="mt-2 text-xs text-muted-foreground">{w && isTrc20Network(w.network) ? "Paste the 64-character transaction ID from your wallet, not an address or explorer link. Only 0–9 and a–f are allowed." : "Paste the transaction ID from your wallet."} A valid format does not prove payment; the owner checks the transfer before approval.</p>
               <p className="mt-2 text-xs text-muted-foreground">We never ask for your seed phrase or private keys.</p>
             </div>
             <button disabled={busy} className="btn-gold w-full disabled:opacity-60">{busy ? "Submitting…" : "Submit payment"}</button>

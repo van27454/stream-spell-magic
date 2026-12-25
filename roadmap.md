@@ -7,6 +7,7 @@
 - [ ] Payments for sessions/membership — needs provider choice
 - [x] Crypto coin packs: owner adds packs + wallets, visitors submit transaction ID, owner approves → coins credited
 - [x] Add the confirmed Token pack: 50 coins for 20 USDT with the owner's USDT TRC-20 wallet
+- [x] Harden TRC-20 ID validation in submission and approval; block case-insensitive duplicates and invalid legacy approvals
 - [ ] Reconciliation spell crypto payment and approval — approval credits coins; waiting on the number of coins for the $50 payment
 - [ ] Verify a real crypto payment and owner approval — requires owner-sent payment and transaction ID; wallet funds cannot be sent by the app agent
 - [ ] Crypto purchase email notices — waiting on email domain

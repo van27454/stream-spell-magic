@@ -6,7 +6,7 @@ import { AskOracle } from "@/components/mystic/AskOracle";
 import { PalmReading } from "@/components/mystic/PalmReading";
 
 export const Route = createFileRoute("/oracle")({
-  head: () => seo("Oracle, Tarot & Free Palm Readings", "Ask the oracle, draw tarot cards or upload a hand photo for a free symbolic palm reading with Streamspell."),
+  head: () => seo("Oracle, Tarot & Free Palm Readings", "Easy-to-understand symbolic Oracle and Palm readings, clear photo guidance, tarot cards and zodiac reflections from Streamspell."),
   component: Oracle,
 });
 
@@ -14,9 +14,9 @@ function Oracle() {
   const month = new Date().toLocaleString("en", { month: "long", year: "numeric" });
   return (
     <SiteLayout>
-      <PageHero eyebrow={`Oracle Forecast · ${month}`} title="What the month whispers">
+      <PageHero eyebrow={`Your space for reflection · ${month}`} title="A little clarity, one question at a time">
         <MoonPhase className="mx-auto mb-6 h-20 w-20" />
-        Gentle themes for each sign, written to spark reflection — not to decide for you.
+        Ask the Oracle for guidance, explore Tarot cards, or try a free Palm reading. Simple words, practical steps, and honest limits — not guaranteed predictions.
       </PageHero>
       <AskOracle />
       <PalmReading />

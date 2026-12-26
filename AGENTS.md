@@ -17,3 +17,4 @@
 - Spall reading charges and refunds use idempotent database functions so duplicate requests cannot double-charge or double-refund.
 - Spall workspace snapshots and photo readings are private to the signed-in account; the local store is only a working copy.
 - Spall AI uses request-local server-only Responses helpers and durable access-block state to prevent repeated denied calls.
+- Oracle and Palm use the Lovable AI Gateway SDK in a server-only helper; parse structured output only after stream completion to keep incomplete or filtered responses out of displayed and saved readings.

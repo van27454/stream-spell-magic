@@ -1,7 +1,8 @@
 # Streamspell roadmap
 ## Spiritual site (root)
 - [ ] Standardize Oracle and Palm readings with plain-English guidance, photo clarity checks, and checked results
-- [ ] Floating Spell Wizard from uploaded brief — waiting on whether it is included in this request
+- [ ] Add the floating Spell Wizard with real-service cards, streaming, session history and verified sign-in
+- [ ] Wizard daily message cap — waiting on approval of the custom-limit tradeoff
 - [x] Add the $50 USD reconciliation spell to love services, consulting prices and booking choices
 - [x] Switch free photo readings to reflective palm readings on the Oracle page; keep Spall photo annotation separate
 - [x] 19 public pages, design system, animations, SEO, sitemap, booking/contact via email

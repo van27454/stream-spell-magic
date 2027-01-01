@@ -28,6 +28,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedCoinsRouteImport } from './routes/_authenticated/coins'
+import { Route as ApiSpellWizardRouteImport } from './routes/api/spell-wizard'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ConsultingIndexRouteImport } from './routes/consulting.index'
 import { Route as ConsultingCaseStudiesRouteImport } from './routes/consulting.case-studies'
@@ -145,6 +146,11 @@ const AuthenticatedCoinsRoute = AuthenticatedCoinsRouteImport.update({
   id: '/coins',
   path: '/coins',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiSpellWizardRoute = ApiSpellWizardRouteImport.update({
+  id: '/api/spell-wizard',
+  path: '/api/spell-wizard',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
@@ -283,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/coins': typeof AuthenticatedCoinsRoute
+  '/api/spell-wizard': typeof ApiSpellWizardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/consulting/case-studies': typeof ConsultingCaseStudiesRoute
   '/consulting/pricing': typeof ConsultingPricingRoute
@@ -326,6 +333,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/coins': typeof AuthenticatedCoinsRoute
+  '/api/spell-wizard': typeof ApiSpellWizardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/consulting/case-studies': typeof ConsultingCaseStudiesRoute
   '/consulting/pricing': typeof ConsultingPricingRoute
@@ -371,6 +379,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/coins': typeof AuthenticatedCoinsRoute
+  '/api/spell-wizard': typeof ApiSpellWizardRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/consulting/case-studies': typeof ConsultingCaseStudiesRoute
   '/consulting/pricing': typeof ConsultingPricingRoute
@@ -416,6 +425,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/account'
     | '/coins'
+    | '/api/spell-wizard'
     | '/blog/$slug'
     | '/consulting/case-studies'
     | '/consulting/pricing'
@@ -459,6 +469,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/account'
     | '/coins'
+    | '/api/spell-wizard'
     | '/blog/$slug'
     | '/consulting/case-studies'
     | '/consulting/pricing'
@@ -503,6 +514,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/_authenticated/account'
     | '/_authenticated/coins'
+    | '/api/spell-wizard'
     | '/blog/$slug'
     | '/consulting/case-studies'
     | '/consulting/pricing'
@@ -546,6 +558,7 @@ export interface RootRouteChildren {
   SafetyRoute: typeof SafetyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  ApiSpellWizardRoute: typeof ApiSpellWizardRoute
   ConsultingCaseStudiesRoute: typeof ConsultingCaseStudiesRoute
   ConsultingPricingRoute: typeof ConsultingPricingRoute
   ConsultingProcessRoute: typeof ConsultingProcessRoute
@@ -701,6 +714,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/coins'
       preLoaderRoute: typeof AuthenticatedCoinsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/spell-wizard': {
+      id: '/api/spell-wizard'
+      path: '/api/spell-wizard'
+      fullPath: '/api/spell-wizard'
+      preLoaderRoute: typeof ApiSpellWizardRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/blog/$slug': {
       id: '/blog/$slug'
@@ -913,6 +933,7 @@ const rootRouteChildren: RootRouteChildren = {
   SafetyRoute: SafetyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  ApiSpellWizardRoute: ApiSpellWizardRoute,
   ConsultingCaseStudiesRoute: ConsultingCaseStudiesRoute,
   ConsultingPricingRoute: ConsultingPricingRoute,
   ConsultingProcessRoute: ConsultingProcessRoute,

@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthIdentityProvider } from "@/components/AuthIdentity";
 import { SpallWorkspaceProvider } from "@/hooks/use-spall-workspace";
+import { SpellWizard } from "@/components/mystic/SpellWizard";
 
 function NotFoundComponent() {
   return (
@@ -123,7 +124,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AuthIdentityProvider><SpallWorkspaceProvider><Outlet /></SpallWorkspaceProvider></AuthIdentityProvider>
+      <AuthIdentityProvider><SpallWorkspaceProvider><Outlet /><SpellWizard /></SpallWorkspaceProvider></AuthIdentityProvider>
       <Toaster />
     </QueryClientProvider>
   );
